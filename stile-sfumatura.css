@@ -1,0 +1,41 @@
+/* ---- Sfumatura ----
+   Tessere piene di colore con il rilievo Gommose (la stessa tinta, più scura, 6 unità sotto).
+   Le tessere ferme hanno un puntino. La tessera scelta si solleva con una molla (in JavaScript)
+   e prende un anello spesso; le piccole risposte al tocco sono molle CSS.
+   Finale: onda di luce in diagonale, poi le fughe si chiudono e resta una superficie unica. */
+
+.sfumatura .tz{cursor:pointer}
+.sfumatura .tz.ferma{cursor:default}
+.sfumatura .tw{transform-box:fill-box;transform-origin:50% 50%}
+.sfumatura .anello{fill:var(--sf-anello,#1D2433);opacity:0;transition:opacity .18s ease}
+.sfumatura .tz.sel .anello{opacity:1}
+.sfumatura .lu{fill:#fff;opacity:0;pointer-events:none}
+.sfumatura .pt{pointer-events:none}
+.sfumatura .liscia{opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:50% 50%}
+.sfumatura.chiude .anello{display:none}
+
+/* risposte al tocco: una sola alla volta (il modulo toglie le altre classi) */
+.sfumatura .tz.pop .tw{animation:sf-pop .5s cubic-bezier(.34,1.7,.5,1)}
+.sfumatura .tz.pop .lu{animation:sf-scatto .45s ease-out}
+.sfumatura .tz.aiutata .tw{animation:sf-pop .5s cubic-bezier(.34,1.7,.5,1)}
+.sfumatura .tz.aiutata .lu{animation:sf-oro 1.1s ease}
+.sfumatura .tz.no .tw{animation:sf-no .4s ease}
+.sfumatura .tz.luce .lu{animation:sf-luce .7s ease-out}
+.sfumatura.fatta .liscia{animation:sf-respiro .75s cubic-bezier(.34,1.7,.5,1)}
+
+@keyframes sf-pop{40%{transform:scale(1.14)}}
+@keyframes sf-scatto{0%{opacity:.6}100%{opacity:0}}
+@keyframes sf-oro{0%{fill:var(--gold,#FFCB3D);opacity:0}25%{fill:var(--gold,#FFCB3D);opacity:.9}100%{fill:var(--gold,#FFCB3D);opacity:0}}
+@keyframes sf-no{25%{transform:rotate(-7deg)}60%{transform:rotate(5deg)}}
+@keyframes sf-luce{35%{opacity:.72}}
+@keyframes sf-respiro{45%{transform:scale(1.035)}}
+
+/* Gommose: l'anello della tessera scelta è dell'inchiostro del tema (scuro in chiaro, chiaro al buio) */
+html[data-stile=gommose] .sfumatura{--sf-anello:var(--ink)}
+html[data-stile=gommose][data-tema=dark] .sfumatura{--sf-anello:#F4F6FB}
+html[data-stile=gommose][data-tema=dark] .sfumatura .tz.luce .lu{animation-name:sf-luce-buio}
+@keyframes sf-luce-buio{35%{opacity:.55}}
+
+@media (prefers-reduced-motion:reduce){
+  .sfumatura .tz.pop .tw,.sfumatura .tz.aiutata .tw,.sfumatura .tz.no .tw,.sfumatura.fatta .liscia{animation:none}
+}

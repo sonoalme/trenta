@@ -1,0 +1,50 @@
+/* ---- Sagoma ---- */
+/* tavola: contorno pieno con il suo rilievo, fondo, caselle vuote tenui con un leggero bordo in rilievo */
+.sagoma{--sg-bordo:#D3DAE6;--sg-bordo-e:#BCC6D6;--sg-fondo:#E6EBF2;--sg-cella:#FAFBFD;--sg-cella-e:#D3DAE5;--sg-pozzo:#EEF1F7;--sg-bottone:rgba(255,255,255,.26)}
+.sagoma .sg-bordo{fill:var(--sg-bordo)}
+.sagoma .sg-bordo-e{fill:var(--sg-bordo-e)}
+.sagoma .sg-fondo{fill:var(--sg-fondo)}
+.sagoma .sg-cella{fill:var(--sg-cella)}
+.sagoma .sg-cella-e{fill:var(--sg-cella-e)}
+
+/* pezzi: forma caramella, rilievo più scuro sotto, bottoni chiari sulle caselle */
+.sagoma .sg-p{fill:var(--pc);stroke:var(--pc);stroke-width:0;stroke-linejoin:round;transition:stroke-width .35s ease}
+.sagoma .sg-p-e{fill:var(--pe);transition:opacity .3s ease}
+.sagoma .sg-p-b{fill:var(--sg-bottone);transition:opacity .3s ease}
+.sagoma .sg-k{transform-box:fill-box;transform-origin:50% 50%}
+.sagoma .sg-k.rimbalzo{animation:sg-rimbalzo .55s cubic-bezier(.34,1.7,.5,1)}
+.sagoma .sg-pezzi .sg-pz{cursor:grab}
+.sagoma .sg-fant path{fill:var(--pc);opacity:.4}
+@keyframes sg-rimbalzo{from{transform:scale(.7)}to{transform:none}}
+
+/* vassoio: pozzetti tutti uguali, su una o due righe */
+.sg-vassoio{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,84px));justify-content:center;gap:10px 8px}
+.sg-slot{position:relative;aspect-ratio:1/1;border-radius:18px;background:var(--sg-pozzo);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.sg-slot svg{display:block;width:100%;height:100%;overflow:visible}
+.sg-slot.vuoto{cursor:default}
+.sg-slot.vuoto .sg-pz{visibility:hidden}
+
+/* il pezzo trascinato vola sopra tutta la pagina */
+.sg-volo{position:fixed;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none}
+.sg-volo svg{position:absolute;left:0;top:0;overflow:visible;transform-origin:50% 50%;will-change:transform}
+
+/* finale: i bordi tra i pezzi si fondono, i colori del disegno arrivano a ondata, poi il salto */
+.sagoma.fine .sg-p-e,.sagoma.fine .sg-p-b{opacity:0}
+.sagoma.fine .sg-p{stroke-width:6.4}
+.sagoma .sg-c{opacity:0;transform:scale(.35);transform-box:fill-box;transform-origin:50% 50%;transition:opacity .22s ease,transform .5s cubic-bezier(.34,1.7,.5,1)}
+.sagoma .sg-c.on{opacity:1;transform:none}
+.sagoma .sg-tutto{transform-box:fill-box;transform-origin:50% 100%}
+.sagoma .sg-tutto.salta{animation:sg-salta .8s cubic-bezier(.3,.9,.4,1)}
+@keyframes sg-salta{0%{transform:none}16%{transform:scale(1.05,.92)}46%{transform:translateY(-8%) scale(.97,1.05)}72%{transform:translateY(0) scale(1.04,.95)}86%{transform:scale(.99,1.02)}100%{transform:none}}
+
+/* Gommose: contorno nel colore del gioco, schiarito; pozzetti con un labbro piatto in alto */
+html[data-stile=gommose] .sagoma{
+  --sg-bordo:color-mix(in srgb,var(--g,#2FBF8F) 26%,#D9DFE9);
+  --sg-bordo-e:color-mix(in srgb,var(--gd,#1F9A72) 34%,#BFC8D7);
+  --sg-fondo:#E4E9F1;--sg-cella:#FAFBFD;--sg-cella-e:#D3DAE5;--sg-pozzo:#EEF1F7;--sg-bottone:rgba(255,255,255,.26)}
+html[data-stile=gommose] .sagoma .sg-slot{border-radius:16px;box-shadow:inset 0 3px 0 rgba(29,36,51,.06)}
+html[data-stile=gommose][data-tema=dark] .sagoma{
+  --sg-bordo:color-mix(in srgb,var(--g,#2FBF8F) 30%,#2F3649);
+  --sg-bordo-e:#141824;
+  --sg-fondo:#20263A;--sg-cella:#2D3448;--sg-cella-e:#181C29;--sg-pozzo:#262C3D;--sg-bottone:rgba(255,255,255,.2)}
+html[data-stile=gommose][data-tema=dark] .sagoma .sg-slot{box-shadow:inset 0 3px 0 rgba(0,0,0,.22)}

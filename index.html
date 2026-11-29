@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it" data-stile="gommose" data-tema="light" data-gioco="acqua" data-schermo="gioco">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F4F6FB">
+<title>Trenta, gioco del giorno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stile.css">
+<link rel="stylesheet" href="stile-sagoma.css">
+<link rel="stylesheet" href="stile-fili.css">
+<link rel="stylesheet" href="stile-ponti.css">
+<link rel="stylesheet" href="stile-sfumatura.css">
+<link rel="stylesheet" href="stile-bilancia.css">
+</head>
+<body>
+<div class="sfondo" aria-hidden="true"><div class="w"><i class="d1"></i><i class="d2"></i><i class="d3"></i></div></div>
+
+<main id="app" class="colonna" aria-live="polite"></main>
+
+<button class="prova-btn" id="prova-btn" type="button" aria-controls="prova" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>
+  Prove
+  <span class="suggerimento" id="suggerimento" hidden>Qui cambi gioco, giorno e livello →</span>
+</button>
+<div class="velo" id="velo" hidden></div>
+
+<aside class="prova" id="prova" aria-label="Pannello delle prove">
+  <div class="prova-testa">
+    <b>Prove</b><span>Solo per te: gli amici non lo vedono.</span>
+    <button class="chiudi" id="prova-chiudi" type="button" aria-label="Chiudi il pannello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="riga"><span class="lab">Tema</span>
+    <div class="seg" data-k="tema"><button type="button" data-v="light">Chiaro</button><button type="button" data-v="dark">Scuro</button></div></div>
+  <div class="riga"><span class="lab">Gioco</span>
+    <div class="seg griglia" data-k="gioco"></div></div>
+  <div class="riga"><span class="lab">Livello</span>
+    <div class="seg" data-k="livello"><button type="button" data-v="facile">Facile</button><button type="button" data-v="medio">Medio</button><button type="button" data-v="difficile">Difficile</button></div></div>
+  <div class="riga"><span class="lab">Giorno</span>
+    <div class="giorno"><button type="button" id="g-prima" aria-label="Giorno prima">‹</button><span id="g-testo"></span><button type="button" id="g-dopo" aria-label="Giorno dopo">›</button></div></div>
+  <div class="riga"><span class="lab">Suono</span>
+    <div class="seg" data-k="suono"><button type="button" data-v="1">Acceso</button><button type="button" data-v="0">Spento</button></div></div>
+  <div class="prova-az"><button type="button" class="mini" id="rigioca">Rigioca questo giorno</button><button type="button" class="mini" id="azzera">Cancella i risultati</button></div>
+  <p class="nota">Questo pannello si apre solo con #prove in fondo al link. Qui i giorni di novembre prima del 29 sono finti, per vedere il poster pieno; nel link normale il poster parte vuoto.</p>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="motori/acqua.js"></script>
+<script src="motori/nodi.js"></script>
+<script src="motori/disegno.js"></script>
+<script src="motori/fili.js"></script>
+<script src="motori/ponti.js"></script>
+<script src="motori/sfumatura.js"></script>
+<script src="motori/sagoma.js"></script>
+<script src="motori/bilancia.js"></script>
+<script src="gioco-acqua.js"></script>
+<script src="gioco-nodi.js"></script>
+<script src="gioco-disegno.js"></script>
+<script src="gioco-fili.js"></script>
+<script src="gioco-ponti.js"></script>
+<script src="gioco-sfumatura.js"></script>
+<script src="gioco-sagoma.js"></script>
+<script src="gioco-bilancia.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
