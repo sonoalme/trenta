@@ -38,13 +38,13 @@
 @keyframes sg-salta{0%{transform:none}16%{transform:scale(1.05,.92)}46%{transform:translateY(-8%) scale(.97,1.05)}72%{transform:translateY(0) scale(1.04,.95)}86%{transform:scale(.99,1.02)}100%{transform:none}}
 
 /* Gommose: contorno nel colore del gioco, schiarito; pozzetti con un labbro piatto in alto */
-html[data-stile=gommose] .sagoma{
+html:is([data-stile=gommose],[data-stile=bolla]) .sagoma{
   --sg-bordo:color-mix(in srgb,var(--g,#2FBF8F) 26%,#D9DFE9);
   --sg-bordo-e:color-mix(in srgb,var(--gd,#1F9A72) 34%,#BFC8D7);
   --sg-fondo:#E4E9F1;--sg-cella:#FAFBFD;--sg-cella-e:#D3DAE5;--sg-pozzo:#EEF1F7;--sg-bottone:rgba(255,255,255,.26)}
-html[data-stile=gommose] .sagoma .sg-slot{border-radius:16px;box-shadow:inset 0 3px 0 rgba(29,36,51,.06)}
-html[data-stile=gommose][data-tema=dark] .sagoma{
+html:is([data-stile=gommose],[data-stile=bolla]) .sagoma .sg-slot{border-radius:16px;box-shadow:inset 0 3px 0 rgba(29,36,51,.06)}
+html:is([data-stile=gommose],[data-stile=bolla])[data-tema=dark] .sagoma{
   --sg-bordo:color-mix(in srgb,var(--g,#2FBF8F) 30%,#2F3649);
   --sg-bordo-e:#141824;
   --sg-fondo:#20263A;--sg-cella:#2D3448;--sg-cella-e:#181C29;--sg-pozzo:#262C3D;--sg-bottone:rgba(255,255,255,.2)}
-html[data-stile=gommose][data-tema=dark] .sagoma .sg-slot{box-shadow:inset 0 3px 0 rgba(0,0,0,.22)}
+html:is([data-stile=gommose],[data-stile=bolla])[data-tema=dark] .sagoma .sg-slot{box-shadow:inset 0 3px 0 rgba(0,0,0,.22)}

@@ -31,9 +31,9 @@
 @keyframes sf-respiro{45%{transform:scale(1.035)}}
 
 /* Gommose: l'anello della tessera scelta è dell'inchiostro del tema (scuro in chiaro, chiaro al buio) */
-html[data-stile=gommose] .sfumatura{--sf-anello:var(--ink)}
-html[data-stile=gommose][data-tema=dark] .sfumatura{--sf-anello:#F4F6FB}
-html[data-stile=gommose][data-tema=dark] .sfumatura .tz.luce .lu{animation-name:sf-luce-buio}
+html:is([data-stile=gommose],[data-stile=bolla]) .sfumatura{--sf-anello:var(--ink)}
+html:is([data-stile=gommose],[data-stile=bolla])[data-tema=dark] .sfumatura{--sf-anello:#F4F6FB}
+html:is([data-stile=gommose],[data-stile=bolla])[data-tema=dark] .sfumatura .tz.luce .lu{animation-name:sf-luce-buio}
 @keyframes sf-luce-buio{35%{opacity:.55}}
 
 @media (prefers-reduced-motion:reduce){

@@ -1,0 +1,57 @@
+/* ---- Ridisegna ---- */
+/* la tela: una scheda piatta tenue (raggio 20, concentrico con la tavola); sotto, la riga del tempo e il tasto */
+.ridisegna{--rd-g:var(--g,#F7703A);display:grid;gap:12px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ridisegna .rd-tela-box{position:relative;aspect-ratio:1/1;border-radius:20px;background:var(--soft);overflow:hidden}
+.ridisegna .rd-tela{display:block;width:100%;height:100%;overflow:hidden;touch-action:none;cursor:crosshair}
+
+/* il contorno giusto: compare con una molla, sparisce, poi torna sottile sotto il tuo tratto */
+.ridisegna .rd-giusto{fill:none;stroke:var(--rd-g);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform-box:fill-box;transform-origin:50% 50%;transform:scale(.94);transition:opacity .18s ease,transform .5s cubic-bezier(.3,1.35,.45,1)}
+.ridisegna[data-fase=guarda] .rd-giusto{opacity:1;transform:none}
+.ridisegna[data-fase=disegna] .rd-giusto{opacity:0;transform:none;transition:opacity .22s ease}
+.ridisegna.rd-svela .rd-giusto{opacity:.7;transform:none;stroke-width:1.3;transition:stroke-dashoffset .9s cubic-bezier(.4,0,.2,1),opacity .25s ease}
+
+/* il tuo tratto: inchiostro mentre disegni, poi pezzetto per pezzetto nel colore del gioco (tenue dove sei lontano) */
+.ridisegna .rd-mio,.ridisegna .rd-pz{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ridisegna .rd-pz{transition:stroke .35s ease}
+.ridisegna .rd-pz.on{stroke:color-mix(in srgb,var(--rd-g) var(--p,100%),var(--soft))}
+.ridisegna .rd-punta{fill:var(--rd-g);opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:rd-punta .5s cubic-bezier(.3,1.35,.45,1)}
+@keyframes rd-punta{from{transform:scale(.2);opacity:.45}to{transform:scale(1.5);opacity:0}}
+
+/* tasti a capsula */
+.ridisegna .rd-btn{height:46px;padding:0 24px;border:0;border-radius:999px;font-family:var(--ft,var(--fh,system-ui));font-weight:700;font-size:17px;background:var(--primario,var(--rd-g));color:var(--primario-ink,#fff);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity .2s ease,transform .45s cubic-bezier(.3,1.35,.45,1),scale .3s cubic-bezier(.3,1.35,.45,1)}
+.ridisegna .rd-btn:active{scale:.95}
+.ridisegna .rd-btn.secondario{background:var(--tasto,var(--card));color:var(--tasto-ink,var(--ink));box-shadow:inset 0 0 0 1.5px var(--line)}
+.ridisegna .rd-inizia{position:absolute;left:50%;top:50%;min-width:156px;transform:translate(-50%,-50%)}
+.ridisegna:not([data-fase=pronto]) .rd-inizia{opacity:0;transform:translate(-50%,-50%) scale(.85);pointer-events:none}
+
+/* sotto la tela: una riga alta come un tasto; ogni fase mostra la sua parte */
+.ridisegna .rd-sotto{position:relative;height:46px}
+.ridisegna .rd-sotto>*{transition:opacity .25s ease,transform .45s cubic-bezier(.3,1.35,.45,1)}
+.ridisegna .rd-aiuto{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--fb,system-ui);font-weight:500;font-size:15px;line-height:1.25;color:var(--muted)}
+.ridisegna .rd-eti{font-family:var(--fb,system-ui);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--etichetta,var(--muted))}
+.ridisegna .rd-stato{position:absolute;left:4px;right:118px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px}
+.ridisegna .rd-barra{display:block;height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.ridisegna .rd-barra i{display:block;height:100%;border-radius:999px;background:var(--rd-g);transform-origin:0 50%}
+.ridisegna.rd-poco .rd-barra i{animation:rd-pulsa .45s ease-in-out infinite alternate}
+@keyframes rd-pulsa{to{opacity:.45}}
+.ridisegna .rd-fatto{position:absolute;right:0;top:0;width:104px;padding:0}
+.ridisegna .rd-esito{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px}
+.ridisegna .rd-esito b{font-family:var(--ft,var(--fh,system-ui));font-weight:700;font-size:36px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;transition:transform .5s cubic-bezier(.3,1.35,.45,1),color .3s ease}
+.ridisegna.rd-fine .rd-esito b{animation:rd-pop .55s cubic-bezier(.3,1.35,.45,1)}
+.ridisegna.rd-oro .rd-esito b{color:var(--rd-g)}
+@keyframes rd-pop{40%{transform:scale(1.16)}100%{transform:none}}
+
+.ridisegna[data-fase=pronto] .rd-stato,.ridisegna[data-fase=pronto] .rd-fatto,.ridisegna[data-fase=pronto] .rd-esito{opacity:0;pointer-events:none}
+.ridisegna:not([data-fase=pronto]) .rd-aiuto{opacity:0;pointer-events:none}
+.ridisegna[data-fase=guarda] .rd-fatto{opacity:0;transform:scale(.8);pointer-events:none}
+.ridisegna[data-fase=guarda] .rd-esito,.ridisegna[data-fase=disegna] .rd-esito{opacity:0;pointer-events:none}
+.ridisegna[data-fase=fine] .rd-stato,.ridisegna[data-fase=fine] .rd-fatto{opacity:0;transform:scale(.9);pointer-events:none}
+.ridisegna[data-fase=fine] .rd-stato{transform:translateY(-50%) scale(.95)}
+.ridisegna .rd-fatto.rd-no{animation:rd-no .4s ease}
+@keyframes rd-no{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}100%{transform:none}}
+
+/* nelle prove: la scelta del soggetto, sotto la tavola */
+.rd-scelta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px;border-radius:999px;background:var(--soft);-webkit-user-select:none;user-select:none}
+.rd-scelta span{font-family:var(--fb,system-ui);font-weight:600;font-size:15px;color:var(--ink);text-align:center}
+.rd-scelta .rd-frec{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--card);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;touch-action:manipulation;transition:scale .3s cubic-bezier(.3,1.35,.45,1)}
+.rd-scelta .rd-frec:active{scale:.9}

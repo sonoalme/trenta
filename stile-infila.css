@@ -1,0 +1,55 @@
+/* ---- In fila ----
+   Griglia di caselle piatte con i numeri in Jost. Prima di iniziare i numeri sono nascosti.
+   Il numero giusto si spegne con una molla (la casella si ritira e prende il velo del colore del gioco),
+   quello sbagliato trema e compare «+1 s». Finale: le caselle si riaccendono nell'ordine dei tocchi,
+   ognuna più piena di colore quanto più ci hai messo a trovarla (la mappa dei momenti lenti). */
+
+.infila.gioco{position:relative;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.infila button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
+
+.infila .if-campo{position:relative;aspect-ratio:1}
+.infila .if-griglia{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-auto-rows:1fr;gap:calc(32px / var(--n))}
+.infila .if-c{display:flex;align-items:center;justify-content:center;min-width:0;border:0;padding:0;border-radius:calc(72px / var(--n));background:var(--soft);color:var(--ink);transition:background-color .25s ease,transform .5s cubic-bezier(.3,1.35,.45,1)}
+.infila .if-c span{display:block;font-family:var(--ft,var(--fh));font-weight:700;font-size:calc(var(--s,1) * 104px / var(--n));line-height:1;font-variant-numeric:tabular-nums;transform:rotate(var(--r,0deg));opacity:0;transition:opacity .25s ease,color .25s ease}
+.infila:not([data-fase=pronto]) .if-c span{opacity:1}
+.infila[data-fase=gioco] .if-c span{animation:if-entra .4s cubic-bezier(.3,1.35,.45,1)}
+.infila[data-fase=gioco] .if-c:active{transform:scale(.94)}
+.infila .if-c.spento{background:var(--tinta,color-mix(in srgb,var(--g) 18%,var(--card)));transform:scale(.86)}
+.infila .if-c.spento span{opacity:.3}
+.infila .if-c.trema{animation:if-trema .42s ease}
+.infila .if-c.trema span{animation:if-rosso .5s ease}
+.infila .if-c.vuota{background:transparent}
+
+@keyframes if-entra{0%{opacity:0;transform:rotate(var(--r,0deg)) scale(.5)}}
+@keyframes if-rosso{0%,65%{color:var(--hot)}}
+@keyframes if-trema{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+
+/* il finale: le caselle si riaccendono in ordine, piene di colore quanto più sono state lente */
+.infila .if-c.caldo{background:color-mix(in srgb,var(--g) var(--calore,30%),var(--soft));transform:none}
+.infila .if-c.caldo span{opacity:1;color:var(--ink)}
+.infila .if-c.caldo.forte span{color:var(--card)}
+.infila .if-c.pop{animation:if-pop .45s cubic-bezier(.3,1.35,.45,1)}
+@keyframes if-pop{0%{transform:scale(.86)}45%{transform:scale(1.08)}}
+
+/* +1 s: sale e svanisce al centro */
+.infila .if-piu{position:absolute;left:0;right:0;top:42%;z-index:2;width:max-content;margin:0 auto;height:40px;padding:0 16px;border-radius:999px;display:flex;align-items:center;background:var(--card);color:var(--hot);font:700 22px/1 var(--ft,var(--fh));opacity:0;pointer-events:none}
+.infila .if-piu.su{animation:if-piu .9s cubic-bezier(.3,1.35,.45,1)}
+@keyframes if-piu{0%{opacity:0;transform:translateY(10px) scale(.8)}25%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+
+/* il velo dell'inizio */
+.infila .if-velo{position:absolute;inset:0;z-index:3;border-radius:20px;background:color-mix(in srgb,var(--card) 86%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:0 24px;text-align:center;transition:opacity .25s ease,transform .4s cubic-bezier(.3,1.35,.45,1)}
+.infila .if-velo p{margin:0;max-width:250px;font:600 16px/1.4 var(--fb);color:var(--ink)}
+.infila .if-velo p small{display:block;margin-top:6px;font:600 11px/1.2 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.infila .if-inizia{height:46px;min-width:170px;padding:0 40px;border:0;border-radius:999px;background:var(--primario,var(--g));color:var(--primario-ink,#fff);font:700 18px/1 var(--ft,var(--fh));transition:transform .4s cubic-bezier(.3,1.35,.45,1)}
+.infila .if-inizia:active{transform:scale(.95)}
+.infila:not([data-fase=pronto]) .if-velo{opacity:0;transform:scale(.97);pointer-events:none}
+
+/* la tessera della schermata finale */
+.infila.foto .if-f-n{font:700 20px var(--ft,var(--fh));fill:var(--ink);text-anchor:middle}
+.infila.foto .if-f-n.forte{fill:var(--card)}
+
+@media (prefers-reduced-motion:reduce){
+  .infila[data-fase=gioco] .if-c span,.infila .if-c.trema,.infila .if-piu.su{animation:none}
+  .infila .if-c.trema span{animation:if-rosso .5s ease}
+  .infila .if-c.pop{animation:none}
+}

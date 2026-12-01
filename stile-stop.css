@@ -1,0 +1,59 @@
+/* ---- Stop ----
+   Un quadrante piatto: la traccia tenue, la tacca del tempo giusto in cima, le cifre grandi in Jost.
+   Le cifre svaniscono dopo pochi secondi; resta il pallino (nel facile pulsa a ogni secondo pieno).
+   Al tocco le cifre tornano, la lancetta gira a molla fin dove ti sei fermato (un giro = un secondo
+   di scarto: a destra tardi, a sinistra presto) e compare lo scarto in una capsula. */
+
+.stop{display:flex;flex-direction:column;align-items:stretch;gap:10px;color:var(--ink);font-family:var(--fb);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.stop .st-meta{display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:4px}
+.stop .st-eti{font:600 11px/1.2 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.stop .st-ob{font:700 30px/1 var(--ft);font-variant-numeric:tabular-nums;color:var(--ink)}
+.stop .st-ob small{font-size:17px;font-weight:600;color:var(--muted)}
+
+.stop .st-dial{display:block;width:min(100%,236px);height:auto;margin:0 auto;overflow:visible}
+.stop .st-traccia{fill:none;stroke:var(--soft);stroke-width:14}
+.stop .st-arco{fill:none;stroke:var(--g);stroke-width:14;stroke-linecap:round}
+.stop .st-tacca{fill:var(--ink)}
+.stop .st-punta{fill:var(--g);stroke:var(--card);stroke-width:4;opacity:0;transition:opacity .25s}
+.stop.gira .st-punta{opacity:1}
+.stop.oro .st-arco{stroke:var(--gold)}
+.stop.oro .st-punta{fill:var(--gold)}
+
+/* le cifre: svaniscono (cieco) e tornano a molla */
+.stop .st-n{fill:var(--ink);font-family:var(--ft);font-weight:700;font-size:54px;text-anchor:middle;font-variant-numeric:tabular-nums}
+.stop .st-cifre{transform-box:fill-box;transform-origin:50% 50%;transition:opacity .45s ease,transform .6s cubic-bezier(.3,1.35,.45,1)}
+.stop.cieco .st-cifre{opacity:0;transform:scale(.88)}
+
+/* il pallino: spento prima del via, acceso mentre corre, pulsa ai secondi pieni */
+.stop .st-pall{transition:opacity .3s}
+.stop .st-pallino{fill:var(--line);transform-box:fill-box;transform-origin:50% 50%;transition:fill .3s}
+.stop[data-fase=corre] .st-pallino{fill:var(--g)}
+.stop .st-pallino.batte{animation:st-batte .5s cubic-bezier(.3,1.35,.45,1)}
+.stop.scarto .st-pall{opacity:0}
+
+/* lo scarto in una capsula, a molla */
+.stop .st-scarto{opacity:0;transform-box:fill-box;transform-origin:50% 50%;transform:scale(.5)}
+.stop.scarto .st-scarto{opacity:1;transform:none;transition:opacity .2s,transform .55s cubic-bezier(.3,1.35,.45,1)}
+.stop .st-sc-f{fill:var(--tinta)}
+.stop .st-sc-t{fill:var(--ink);font-family:var(--ft);font-weight:700;font-size:18px;text-anchor:middle;font-variant-numeric:tabular-nums}
+.stop.oro .st-sc-f{fill:var(--gold)}
+.stop.oro .st-sc-t{fill:#3A2A00}
+
+/* il colpo dello stop: il quadrante si stringe un attimo */
+.stop[data-fase=fine] .st-dial{animation:st-colpo .5s cubic-bezier(.3,1.35,.45,1)}
+
+/* la capsula: Via → Stop → Fermato */
+.stop .st-via{height:46px;border:0;border-radius:999px;background:var(--primario);color:var(--primario-ink);font:600 16px var(--fb);letter-spacing:.01em;transition:transform .35s cubic-bezier(.3,1.35,.45,1),opacity .3s,background-color .3s,color .3s}
+.stop .st-via:active{transform:scale(.96)}
+.stop[data-fase=corre] .st-via{background:var(--g);color:#fff}
+.stop[data-fase=fine] .st-via{background:var(--tasto);color:var(--muted);opacity:.7}
+
+@keyframes st-batte{30%{transform:scale(1.75)}}
+@keyframes st-colpo{35%{transform:scale(.965)}}
+@keyframes st-batte-r{30%{opacity:.2}}
+
+@media (prefers-reduced-motion:reduce){
+  .stop .st-pallino.batte{animation-name:st-batte-r}
+  .stop[data-fase=fine] .st-dial{animation:none}
+  .stop .st-cifre,.stop.scarto .st-scarto{transition-duration:.01s}
+}

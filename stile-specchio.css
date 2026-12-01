@@ -1,0 +1,53 @@
+/* ---- Specchio ---- */
+.specchio{--sp-ft:var(--ft,var(--fh,system-ui));--sp-molla:cubic-bezier(.3,1.35,.45,1);display:block;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* la metà dove si disegna è velata del colore del gioco; l'asse è un filo a puntini */
+.specchio .sp-fondo{fill:var(--tinta,color-mix(in srgb,var(--g) 10%,var(--card)));transition:opacity .4s ease}
+.specchio .sp-asse{stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-dasharray:1 8;opacity:.8;transition:opacity .4s ease}
+
+/* la metà data (inchiostro) si traccia da sola quando parte; la tua è nel colore del gioco */
+.specchio .sp-data path{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.specchio .sp-attesa{opacity:0}
+.specchio .traccia path{stroke-dasharray:1;stroke-dashoffset:1;animation:sp-traccia .8s ease forwards}
+@keyframes sp-traccia{to{stroke-dashoffset:0}}
+.specchio .sp-miei path{fill:none;stroke:var(--g);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s ease}
+.specchio .sp-dito{fill:none;stroke:var(--g);stroke-width:2.5;opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.specchio .sp-dito.su{animation:sp-dito .45s ease-out}
+@keyframes sp-dito{from{opacity:.8;transform:scale(.3)}to{opacity:0;transform:none}}
+
+/* finale: la metà giusta si traccia sotto la tua, poi il disegno intero si colora,
+   poi tutto si rimpicciolisce verso l'alto e sotto sale la percentuale */
+.specchio.finale .sp-fondo,.specchio.finale .sp-asse{opacity:0}
+.specchio.finale .sp-miei path{stroke:var(--ink)}
+.specchio .sp-giusta path{fill:none;stroke:var(--g);stroke-width:11;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.5}
+.specchio.finale .sp-giusta path{animation:sp-traccia .75s ease forwards}
+.specchio .sp-colore{opacity:0;transition:opacity .5s ease}
+.specchio.colora .sp-colore{opacity:1}
+.specchio .sp-sagoma{fill:color-mix(in srgb,var(--g) 28%,var(--card))}
+.specchio .sp-pezzo{fill:color-mix(in srgb,var(--g) 72%,var(--card))}
+.specchio .sp-tutto{transform-origin:150px 6px;transition:transform .7s var(--sp-molla)}
+.specchio.stringi .sp-tutto{transform:scale(.78)}
+.specchio .sp-voto{fill:var(--g);font-family:var(--sp-ft);font-weight:700;font-size:50px;text-anchor:middle;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .3s ease}
+.specchio.stringi .sp-voto,.specchio.foto .sp-voto{opacity:1}
+.specchio.foto .sp-giusta path{stroke-dashoffset:0;animation:none}
+.specchio.foto .sp-colore{transition:none}
+
+/* Inizia: il grande tasto a capsula dentro la tavola */
+.sp-pronto{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;transition:opacity .3s ease,transform .45s cubic-bezier(.3,1.35,.45,1)}
+.sp-pronto.via{opacity:0;transform:scale(.92);pointer-events:none}
+.sp-inizia{height:56px;min-width:160px;padding:0 36px;border:0;border-radius:999px;background:var(--primario,var(--g));color:var(--primario-ink,#fff);font-family:var(--ft,var(--fh,system-ui));font-weight:700;font-size:20px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .2s cubic-bezier(.3,1.35,.45,1)}
+.sp-inizia:active{transform:scale(.95)}
+.sp-sotto{position:absolute;top:16px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px 12px;border-radius:999px;background:var(--card);font-family:var(--fb,system-ui);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* Fatto: sotto la tavola, si accende al primo tratto */
+.sp-fatto{display:flex;align-items:center;justify-content:center;width:100%;height:46px;border:0;border-radius:999px;background:var(--primario,var(--g));color:var(--primario-ink,#fff);font-family:var(--ft,var(--fh,system-ui));font-weight:700;font-size:17px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity .25s ease,transform .35s cubic-bezier(.3,1.35,.45,1)}
+.sp-fatto:disabled{opacity:.35;cursor:default}
+.sp-fatto.pronto{animation:sp-accendi .45s cubic-bezier(.3,1.35,.45,1)}
+.sp-fatto:not(:disabled):active{transform:scale(.97)}
+.sp-fatto.via{opacity:0;transform:translateY(6px) scale(.96);pointer-events:none}
+@keyframes sp-accendi{from{transform:scale(.94)}}
+
+@media (prefers-reduced-motion:reduce){
+  .specchio .traccia path,.specchio.finale .sp-giusta path{animation:none;stroke-dashoffset:0}
+  .specchio .sp-tutto{transition:none}
+}

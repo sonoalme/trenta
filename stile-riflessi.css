@@ -1,0 +1,77 @@
+/* ---- Riflessi ----
+   Una scheda quadrata (raggio 20, concentrica alla tavola) e sotto cinque capsule per i tempi.
+   Il cambio è uno strato pieno del colore del gioco che si accende di colpo (opacità, niente transizione);
+   nel difficile la scheda resta tenue e compare di colpo un pallino da toccare.
+   Finale: le cinque barrette salgono a molla una dopo l'altra, la media conta e la sua linea si stende. */
+
+.riflessi{display:flex;flex-direction:column;gap:10px;color:var(--ink);font-family:var(--fb);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.riflessi .rf-pad{position:relative;aspect-ratio:1/1;max-height:330px;border-radius:20px;background:var(--soft);overflow:hidden}
+.riflessi .rf-colore{position:absolute;inset:0;background:var(--g);opacity:0;transition:opacity .45s ease}
+.riflessi:not(.bersaglio)[data-fase=via] .rf-colore{opacity:1;transition:none}
+
+/* testi: etichetta piccola e numero grande */
+.riflessi .rf-msg{position:absolute;left:0;right:0;top:0;height:47%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;padding:0 16px 6px;text-align:center;transition:transform .6s cubic-bezier(.3,1.35,.45,1)}
+.riflessi .rf-eti{min-height:14px;font:600 11px/1.2 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.riflessi .rf-big{font-family:var(--ft);font-weight:700;font-size:40px;line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.riflessi:not(.bersaglio)[data-fase=via] .rf-big{color:#fff}
+.riflessi[data-fase=attesa] .rf-big{color:var(--muted)}
+.riflessi .rf-nota{position:absolute;left:16px;right:16px;top:75%;text-align:center;font-size:14px;font-weight:500;line-height:1.35;color:var(--muted);transition:opacity .25s}
+.riflessi[data-fase=presto] .rf-nota{color:var(--hot);font-weight:600}
+.riflessi[data-fase=attesa] .rf-nota,.riflessi[data-fase=via] .rf-nota,.riflessi[data-fase=finale] .rf-nota{opacity:0}
+
+/* la capsula al centro: Inizia, Avanti, Ripeti. Il pollice riparte sempre da qui. */
+.riflessi .rf-cap{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);min-width:150px;height:46px;padding:0 28px;border:0;border-radius:999px;background:var(--primario);color:var(--primario-ink);font:600 16px var(--fb);transition:transform .45s cubic-bezier(.3,1.35,.45,1),opacity .25s}
+.riflessi .rf-cap:active{transform:translate(-50%,-50%) scale(.95)}
+.riflessi[data-fase=attesa] .rf-cap,.riflessi[data-fase=via] .rf-cap,.riflessi[data-fase=finale] .rf-cap,.riflessi.ultima .rf-cap{opacity:0;transform:translate(-50%,-50%) scale(.8);pointer-events:none}
+
+/* l'attesa: un pallino che respira dove c'era la capsula (il ritmo non c'entra con il cambio) */
+.riflessi .rf-respiro{position:absolute;left:50%;top:62%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--muted);opacity:0;transition:opacity .2s}
+.riflessi[data-fase=attesa] .rf-respiro{opacity:.5;animation:rf-respiro 1.3s ease-in-out infinite}
+
+/* il pallino del difficile */
+.riflessi .rf-bersaglio{position:absolute;left:50%;top:50%;width:20%;aspect-ratio:1/1;border-radius:50%;background:var(--g);transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none}
+.riflessi.bersaglio[data-fase=via] .rf-bersaglio{opacity:1;transform:translate(-50%,-50%)}
+.riflessi .rf-bersaglio.preso{animation:rf-preso .45s ease-out forwards}
+
+/* risposta ai tocchi: un anello che si allarga, la scheda che trema se è presto */
+.riflessi .rf-anello{position:absolute;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;box-shadow:inset 0 0 0 2.5px currentColor;color:var(--ink);opacity:0;pointer-events:none}
+.riflessi:not(.bersaglio)[data-fase=via] .rf-anello{color:#fff}
+.riflessi .rf-anello.va{animation:rf-anello .5s ease-out}
+.riflessi .rf-pad.no{animation:rf-no .42s ease}
+.riflessi .rf-pad.fuori{animation:rf-fuori .3s ease}
+
+/* il grafico del finale */
+.riflessi .rf-grafico{position:absolute;left:0;right:0;top:38%;bottom:7%;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;opacity:0;transition:opacity .3s}
+.riflessi[data-fase=finale] .rf-grafico{opacity:1}
+.riflessi[data-fase=finale] .rf-msg{transform:translateY(-30%)}
+.riflessi .rf-col{position:relative;display:flex;align-items:flex-end;justify-content:center;height:100%;overflow:hidden;border-radius:0 0 13px 13px}
+.riflessi .rf-barra{position:relative;display:block;width:26px;min-height:26px;border-radius:13px;background:var(--g);overflow:hidden;transform:translateY(105%);transition:transform .7s cubic-bezier(.3,1.35,.45,1)}
+.riflessi .rf-barra.su{transform:none}
+.riflessi .rf-barra.scartata{opacity:.3}
+.riflessi .rf-pen{position:absolute;left:0;right:0;top:0;background:var(--hot)}
+.riflessi .rf-linea{position:absolute;left:4px;right:4px;height:2px;margin-bottom:-1px;border-radius:1px;background:var(--ink);opacity:0;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.9,.25,1),opacity .3s}
+.riflessi .rf-linea.su{opacity:.55;transform:none}
+.riflessi.oro .rf-linea.su{background:var(--gold);opacity:1;height:3px}
+
+/* le cinque capsule dei tempi */
+.riflessi .rf-prove{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.riflessi .rf-slot{position:relative;height:34px;border-radius:999px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-family:var(--ft);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;color:var(--muted);transition:opacity .3s,background-color .3s,color .3s}
+.riflessi .rf-slot.ora{background:var(--tinta);color:var(--ink)}
+.riflessi .rf-slot.fatto{background:var(--tinta);color:var(--ink)}
+.riflessi .rf-slot i{position:absolute;top:5px;right:9px;width:6px;height:6px;border-radius:50%;background:var(--hot);opacity:0}
+.riflessi .rf-slot.pen i{opacity:1}
+.riflessi .rf-slot.via{opacity:.4}
+.riflessi .rf-slot.via b{text-decoration:line-through}
+.riflessi .rf-slot.pop{animation:rf-pop .45s cubic-bezier(.3,1.35,.45,1)}
+
+@keyframes rf-respiro{50%{transform:scale(1.35);opacity:.25}}
+@keyframes rf-preso{from{opacity:1;transform:translate(-50%,-50%)}to{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+@keyframes rf-anello{from{opacity:.55;transform:scale(.3)}to{opacity:0;transform:scale(1.7)}}
+@keyframes rf-no{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}}
+@keyframes rf-fuori{35%{transform:scale(.985)}}
+@keyframes rf-pop{40%{transform:scale(1.12)}}
+
+@media (prefers-reduced-motion:reduce){
+  .riflessi .rf-pad.no,.riflessi .rf-pad.fuori,.riflessi .rf-slot.pop,.riflessi[data-fase=attesa] .rf-respiro{animation:none}
+  .riflessi .rf-barra,.riflessi .rf-msg{transition-duration:.01s}
+}

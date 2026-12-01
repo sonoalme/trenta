@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it" data-stile="gommose" data-tema="light" data-gioco="acqua" data-schermo="gioco">
+<html lang="it" data-stile="bolla" data-tema="light" data-gioco="acqua" data-schermo="gioco">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -7,13 +7,28 @@
 <title>Trenta, gioco del giorno</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="stile.css">
 <link rel="stylesheet" href="stile-sagoma.css">
 <link rel="stylesheet" href="stile-fili.css">
 <link rel="stylesheet" href="stile-ponti.css">
 <link rel="stylesheet" href="stile-sfumatura.css">
 <link rel="stylesheet" href="stile-bilancia.css">
+<link rel="stylesheet" href="stile-raffica.css">
+<link rel="stylesheet" href="stile-calcolo.css">
+<link rel="stylesheet" href="stile-inganno.css">
+<link rel="stylesheet" href="stile-meta.css">
+<link rel="stylesheet" href="stile-specchio.css">
+<link rel="stylesheet" href="stile-stop.css">
+<link rel="stylesheet" href="stile-riflessi.css">
+<link rel="stylesheet" href="stile-ritmo.css">
+<link rel="stylesheet" href="stile-tinta.css">
+<link rel="stylesheet" href="stile-lampo.css">
+<link rel="stylesheet" href="stile-intruso.css">
+<link rel="stylesheet" href="stile-infila.css">
+<link rel="stylesheet" href="stile-ridisegna.css">
+<link rel="stylesheet" href="stile-ricalca.css">
+<link rel="stylesheet" href="stile-bolla.css">
 </head>
 <body>
 <div class="sfondo" aria-hidden="true"><div class="w"><i class="d1"></i><i class="d2"></i><i class="d3"></i></div></div>
@@ -23,7 +38,7 @@
 <button class="prova-btn" id="prova-btn" type="button" aria-controls="prova" aria-expanded="false">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>
   Prove
-  <span class="suggerimento" id="suggerimento" hidden>Qui cambi gioco, giorno e livello →</span>
+  <span class="suggerimento" id="suggerimento" hidden>Qui trovi i giochi nuovi e il catalogo</span>
 </button>
 <div class="velo" id="velo" hidden></div>
 
@@ -32,6 +47,11 @@
     <b>Prove</b><span>Solo per te: gli amici non lo vedono.</span>
     <button class="chiudi" id="prova-chiudi" type="button" aria-label="Chiudi il pannello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
+  <a class="al-catalogo" href="catalogo.html">Apri il catalogo: 84 giochi da scegliere →</a>
+  <div class="riga"><span class="lab">Stile</span>
+    <div class="seg" data-k="stile"><button type="button" data-v="bolla">Lindo</button><button type="button" data-v="gommose">Gommose</button></div></div>
+  <div class="riga"><span class="lab">Nome</span>
+    <div class="seg" data-k="nome"><button type="button" data-v="Brainbon">Brainbon</button><button type="button" data-v="Tadaa">Tadaa</button><button type="button" data-v="Trenta">Trenta</button></div></div>
   <div class="riga"><span class="lab">Tema</span>
     <div class="seg" data-k="tema"><button type="button" data-v="light">Chiaro</button><button type="button" data-v="dark">Scuro</button></div></div>
   <div class="riga"><span class="lab">Gioco</span>
@@ -56,6 +76,20 @@
 <script src="motori/sfumatura.js"></script>
 <script src="motori/sagoma.js"></script>
 <script src="motori/bilancia.js"></script>
+<script src="motori/raffica.js"></script>
+<script src="motori/calcolo.js"></script>
+<script src="motori/inganno.js"></script>
+<script src="motori/meta.js"></script>
+<script src="motori/specchio.js"></script>
+<script src="motori/stop.js"></script>
+<script src="motori/riflessi.js"></script>
+<script src="motori/ritmo.js"></script>
+<script src="motori/tinta.js"></script>
+<script src="motori/lampo.js"></script>
+<script src="motori/intruso.js"></script>
+<script src="motori/infila.js"></script>
+<script src="motori/ridisegna.js"></script>
+<script src="motori/ricalca.js"></script>
 <script src="gioco-acqua.js"></script>
 <script src="gioco-nodi.js"></script>
 <script src="gioco-disegno.js"></script>
@@ -64,6 +98,21 @@
 <script src="gioco-sfumatura.js"></script>
 <script src="gioco-sagoma.js"></script>
 <script src="gioco-bilancia.js"></script>
+<script src="gioco-raffica.js"></script>
+<script src="gioco-calcolo.js"></script>
+<script src="gioco-inganno.js"></script>
+<script src="gioco-meta.js"></script>
+<script src="gioco-specchio.js"></script>
+<script src="gioco-stop.js"></script>
+<script src="gioco-riflessi.js"></script>
+<script src="gioco-ritmo.js"></script>
+<script src="gioco-tinta.js"></script>
+<script src="gioco-lampo.js"></script>
+<script src="gioco-intruso.js"></script>
+<script src="gioco-infila.js"></script>
+<script src="gioco-ridisegna.js"></script>
+<script src="gioco-ricalca.js"></script>
+<script src="catalogo-dati.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

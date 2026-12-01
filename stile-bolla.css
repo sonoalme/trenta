@@ -1,0 +1,200 @@
+/* STILE «LINDO» (data-stile=bolla): la logica di Lindo portata nel gioco del giorno.
+   Vetro opaco fuori, schede piatte dentro, angoli concentrici (vetro 42 · margine 8 · scheda 34 · dentro 20),
+   capsule alte 44-46, Jost 700 solo per titoli e cifre, il carattere di sistema per il resto, mai pesi sottili.
+   Ogni gioco tinge tutto con il suo colore (--g): la carta da parati, il vetro, le schede, i tasti.
+   Si prende la logica di Lindo, non i suoi segni: niente puntini. */
+
+/* ---------- variabili comuni a tutti gli stili (le usano i giochi nuovi) ---------- */
+html[data-stile=gommose]{--ft:var(--fh);--tinta:color-mix(in srgb,var(--g) 18%,var(--card));--tasto:var(--soft);--tasto-ink:var(--ink);--primario:var(--g);--primario-ink:#fff;--ok:#2FD58F}
+.avanz.vuota{display:none}
+.pill.sfida{min-width:64px}
+.al-catalogo{display:flex;align-items:center;justify-content:center;height:42px;border-radius:999px;background:var(--soft);color:inherit;font-weight:700;font-size:14px;text-decoration:none}
+
+/* ---------- colori ---------- */
+html[data-stile=bolla]{
+  --ft:'Jost',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --fb:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;
+  --fh:var(--ft);--wh:700;--wb:500;
+  --molla:cubic-bezier(.3,1.35,.45,1);--frena:cubic-bezier(.2,.9,.25,1);
+  --g:#4F7CFF;--gd:#2F5BE0;
+  --hot:#E5484D;--ok:#2FA85A;--gold:#F5BE3D;--golde:#D99A1E;--alt:var(--hot);
+  /* chiaro */
+  --muro:color-mix(in oklab,var(--g) 16%,#F3F5F3);
+  --b1:color-mix(in oklab,var(--g) 46%,#fff);
+  --b2:color-mix(in oklab,var(--g) 30%,#fff);
+  --b3:color-mix(in oklab,var(--g) 6%,#fff);
+  --b4:color-mix(in oklab,var(--g) 72%,#fff);
+  --vetro:color-mix(in srgb,color-mix(in oklab,var(--g) 12%,#fff) 70%,transparent);
+  --vetro-bordo:rgba(255,255,255,.75);--vetro-luce:rgba(255,255,255,.85);
+  --ombra:0 0 0 .5px rgba(0,0,0,.07),0 34px 80px -14px color-mix(in srgb,var(--g) 34%,transparent),0 10px 24px rgba(0,0,0,.05);
+  --card:color-mix(in oklab,var(--g) 6%,#fff);
+  --soft:color-mix(in oklab,var(--g) 11%,#EBEEEC);
+  --tinta:color-mix(in oklab,var(--g) 22%,#fff);
+  --line:color-mix(in oklab,var(--g) 14%,#DCE1DE);
+  --ink:color-mix(in oklab,var(--g) 26%,#0D1214);
+  --muted:color-mix(in oklab,var(--g) 28%,#5A646C);
+  --etichetta:color-mix(in oklab,var(--g) 30%,#7F8A92);
+  --primario:color-mix(in oklab,var(--g) 52%,#0B1317);--primario-ink:color-mix(in oklab,var(--g) 8%,#fff);
+  --tasto:color-mix(in srgb,var(--g) 13%,transparent);--tasto-ink:var(--ink);
+  --bg:var(--muro);
+  --p0:color-mix(in oklab,var(--g) 14%,#fff);--p1:var(--gold);--p2:color-mix(in oklab,var(--g) 40%,#fff);--p3:color-mix(in oklab,var(--g) 70%,#fff);--p4:var(--g);
+  --pblank:var(--soft);--pgap:var(--card);
+  --sbg:var(--muro);--sink:var(--ink);--smut:var(--muted);
+}
+html[data-stile=bolla][data-tema=dark]{
+  --muro:color-mix(in oklab,var(--g) 9%,#070909);
+  --b1:color-mix(in oklab,var(--g) 44%,#050707);
+  --b2:color-mix(in oklab,var(--g) 32%,#050707);
+  --b3:color-mix(in oklab,var(--g) 14%,#050707);
+  --b4:color-mix(in oklab,var(--g) 58%,#050707);
+  --vetro:color-mix(in srgb,color-mix(in oklab,var(--g) 12%,#121617) 74%,transparent);
+  --vetro-bordo:rgba(255,255,255,.09);--vetro-luce:rgba(255,255,255,.09);
+  --ombra:0 0 0 .5px rgba(0,0,0,.6),0 34px 80px -14px rgba(0,0,0,.7),0 10px 24px rgba(0,0,0,.3);
+  --card:color-mix(in oklab,var(--g) 13%,#16191A);
+  --soft:color-mix(in oklab,var(--g) 10%,#24282A);
+  --tinta:color-mix(in oklab,var(--g) 32%,#16191A);
+  --line:color-mix(in oklab,var(--g) 10%,#2C3133);
+  --ink:color-mix(in oklab,var(--g) 7%,#EEF2F0);
+  --muted:color-mix(in oklab,var(--g) 16%,#A6B0B2);
+  --etichetta:color-mix(in oklab,var(--g) 20%,#7C8789);
+  --primario:color-mix(in oklab,var(--g) 52%,#fff);--primario-ink:color-mix(in oklab,var(--g) 40%,#0A0E10);
+  --tasto:rgba(255,255,255,.09);
+  --p0:color-mix(in oklab,var(--g) 16%,#16191A);--p2:color-mix(in oklab,var(--g) 36%,#16191A);--p3:color-mix(in oklab,var(--g) 60%,#16191A);
+}
+html[data-stile=bolla][data-gioco=acqua]{--g:#1A8FE3;--gd:#1270B8}
+html[data-stile=bolla][data-gioco=nodi]{--g:#8F63F5;--gd:#6E45DE}
+html[data-stile=bolla][data-gioco=disegno]{--g:#F27F35;--gd:#D3631A}
+html[data-stile=bolla][data-gioco=fili]{--g:#EE4D84;--gd:#CC2F66}
+html[data-stile=bolla][data-gioco=sfumatura]{--g:#14A898;--gd:#0B857A}
+html[data-stile=bolla][data-gioco=sagoma]{--g:#33A853;--gd:#238A41}
+html[data-stile=bolla][data-gioco=ponti]{--g:#BF7C3E;--gd:#9C602A}
+html[data-stile=bolla][data-gioco=bilancia]{--g:#5468FF;--gd:#3B4FE0}
+
+/* ---------- la carta da parati: macchie morbide del colore del gioco, che il vetro sfoca ---------- */
+html[data-stile=bolla] body{font-family:var(--fb);font-weight:500;background:var(--muro);transition:background-color .6s}
+html[data-stile=bolla] .sfondo{background:
+  radial-gradient(40% 34% at 12% 10%,var(--b1) 0,transparent 70%),
+  radial-gradient(46% 40% at 92% 22%,var(--b2) 0,transparent 70%),
+  radial-gradient(56% 40% at 66% 98%,var(--b4) 0,transparent 70%),
+  radial-gradient(40% 36% at 22% 70%,var(--b3) 0,transparent 70%),
+  var(--muro);transition:background .6s}
+html[data-stile=bolla] .sfondo i{display:none}
+
+/* ---------- il vetro opaco: una bolla sola che contiene tutto ---------- */
+html[data-stile=bolla] .colonna{
+  width:min(calc(100% - 16px),460px);
+  margin:calc(env(safe-area-inset-top) + 8px) auto calc(env(safe-area-inset-bottom) + 84px);
+  padding:16px 8px 8px;gap:12px;border-radius:42px;corner-shape:superellipse(1.35);
+  background:var(--vetro);-webkit-backdrop-filter:blur(44px) saturate(1.5);backdrop-filter:blur(44px) saturate(1.5);
+  box-shadow:var(--ombra),inset 0 0 0 .5px var(--vetro-bordo),inset 0 1px 0 var(--vetro-luce)}
+html[data-stile=bolla] .colonna>.top,
+html[data-stile=bolla] .colonna>.testa,
+html[data-stile=bolla] .colonna>.regola,
+html[data-stile=bolla] .colonna>.avanz,
+html[data-stile=bolla] .colonna>.fine-testa,
+html[data-stile=bolla] .colonna>.sotto{padding-inline:12px}
+
+/* ---------- testa ---------- */
+html[data-stile=bolla] .top{min-height:40px}
+html[data-stile=bolla] .marchio{font-family:var(--ft);font-weight:700;font-size:23px;letter-spacing:-.01em;color:var(--ink);gap:9px}
+html[data-stile=bolla] .marchio svg{width:28px;height:28px}
+html[data-stile=bolla] .pill{height:36px;min-width:72px;padding:0 14px;background:var(--tasto);color:var(--ink);font-family:var(--ft);font-weight:600;font-size:17px}
+html[data-stile=bolla] .pill svg{width:16px;height:16px;color:var(--muted)}
+html[data-stile=bolla] .testa{flex-direction:column-reverse;gap:6px;margin-top:6px}
+html[data-stile=bolla] .testa .sotto,
+html[data-stile=bolla] .fine-testa .eti{font:600 10.5px/1.2 var(--fb);letter-spacing:.16em;text-transform:uppercase;color:var(--etichetta)}
+html[data-stile=bolla] .titolo{font-family:var(--ft);font-weight:700;font-size:clamp(34px,10vw,42px);line-height:1.04;letter-spacing:-.005em;color:var(--ink)}
+html[data-stile=bolla] .regola{font-size:15px;font-weight:500;line-height:1.45;color:var(--muted);margin-top:-2px}
+
+/* ---------- la tavola: scheda piatta, raggio 34 ---------- */
+html[data-stile=bolla] .tavola-wrap{margin-bottom:12px}
+html[data-stile=bolla] .tavola{background:var(--card);border-radius:34px;corner-shape:superellipse(1.35);padding:14px}
+html[data-stile=bolla] .chip{height:36px;padding:0 16px;bottom:-18px;background:var(--primario);color:var(--primario-ink);font:600 14px var(--fb);animation:chipb 2.6s ease-in-out infinite}
+@keyframes chipb{50%{transform:translateX(-50%) translateY(-3px)}}
+
+/* ---------- sotto la tavola ---------- */
+html[data-stile=bolla] .avanz{gap:8px}
+html[data-stile=bolla] .avanz-t{font-size:13px;font-weight:600;color:var(--muted)}
+html[data-stile=bolla] .barra{height:8px;gap:4px;--off:var(--line);--on:var(--g)}
+html[data-stile=bolla] .barra i,html[data-stile=bolla] .barra.cont,html[data-stile=bolla] .barra.cont i{border-radius:4px}
+html[data-stile=bolla] .barra.cont i{transition:width .45s var(--frena)}
+html[data-stile=bolla] .azioni{gap:8px}
+html[data-stile=bolla] .btn{height:46px;border-radius:999px;font:600 15.5px var(--fb);padding:0 18px;transition:transform .25s var(--molla),opacity .2s,background-color .3s}
+html[data-stile=bolla] .btn svg{width:18px;height:18px}
+html[data-stile=bolla] .btn:active{transform:scale(.96);opacity:.85}
+html[data-stile=bolla] .btn.primario,html[data-stile=bolla] .carta .btn.primario{background:var(--primario);color:var(--primario-ink)}
+html[data-stile=bolla] .btn.secondario{background:var(--tasto);color:var(--tasto-ink)}
+
+/* selettori a capsula: l'accento scivola a molla */
+html[data-stile=bolla] .seg{background:var(--tasto);padding:3px;border-radius:999px}
+html[data-stile=bolla] .seg button{height:38px;font:600 14px var(--fb);color:var(--muted)}
+html[data-stile=bolla] .seg button[aria-pressed=true]{color:var(--primario-ink)}
+html[data-stile=bolla] .seg .knob{top:3px;height:38px;background:var(--primario);transition:transform .5s var(--molla),width .5s var(--molla)}
+html[data-stile=bolla] .seg.griglia{border-radius:22px}
+html[data-stile=bolla] .extra .seg{background:var(--tasto)}
+
+/* ---------- schermata finale ---------- */
+html[data-stile=bolla] .fine-testa{gap:6px;padding-top:10px}
+html[data-stile=bolla] .fine-testa .titolo{font-size:clamp(38px,11vw,48px)}
+html[data-stile=bolla] .fine-testa p{font-size:15px;color:var(--muted)}
+html[data-stile=bolla] .tessera-wrap{width:min(74%,290px);margin:8px 0 16px}
+html[data-stile=bolla] .tessera{background:var(--card);border-radius:34px;corner-shape:superellipse(1.35);padding:14px;animation:entrab .8s var(--molla) both}
+@keyframes entrab{from{transform:scale(.82);opacity:0}}
+html[data-stile=bolla] .bollino{--bt:translateX(-50%);left:50%;bottom:-17px;transform:var(--bt);height:34px;padding:0 16px;border-radius:999px;background:var(--gold);color:#3A2A00;font:700 14px var(--fb);animation:bollob .6s .5s var(--molla) both}
+@keyframes bollob{from{transform:var(--bt) scale(.4);opacity:0}}
+html[data-stile=bolla] .stat{gap:0;background:var(--card);border-radius:34px;corner-shape:superellipse(1.35);padding:16px 6px}
+html[data-stile=bolla] .stat div{padding:2px 8px;text-align:center;background:none}
+html[data-stile=bolla] .stat div+div{box-shadow:inset 1px 0 0 var(--line)}
+html[data-stile=bolla] .stat b{font-family:var(--ft);font-weight:700;font-size:28px;color:var(--ink)}
+html[data-stile=bolla] .stat span{display:block;margin-top:4px;font:600 10px/1.2 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--etichetta);opacity:1}
+html[data-stile=bolla] .carta{background:var(--card);border-radius:34px;corner-shape:superellipse(1.35);padding:20px 18px 18px;gap:12px}
+html[data-stile=bolla] .carta h2{font-family:var(--ft);font-weight:700;font-size:21px}
+html[data-stile=bolla] .carta .piccola{font-size:13px;font-weight:500;color:var(--muted)}
+html[data-stile=bolla] .bolla{background:var(--soft);border-radius:20px 20px 20px 6px;font-size:15px;font-weight:500}
+html[data-stile=bolla] .poster svg{border-radius:20px}
+html[data-stile=bolla] .poster .tn{fill:var(--etichetta);font-family:var(--ft);font-weight:600}
+html[data-stile=bolla] .carta.conto{padding:16px 18px}
+html[data-stile=bolla] .conto b{font-family:var(--ft);font-weight:700}
+html[data-stile=bolla] .app-icona .ic{border-radius:16px}
+html[data-stile=bolla] .rigioca{color:var(--muted);font-weight:600}
+
+/* ---------- pannello delle prove: lastra di vetro ---------- */
+html[data-stile=bolla] .prova-btn{background:var(--vetro);color:var(--ink);font:600 15px var(--fb);-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);box-shadow:var(--ombra),inset 0 0 0 .5px var(--vetro-bordo)}
+html[data-stile=bolla] .prova{background:var(--vetro);color:var(--ink);font-family:var(--fb);-webkit-backdrop-filter:blur(44px) saturate(1.6);backdrop-filter:blur(44px) saturate(1.6);box-shadow:var(--ombra),inset 0 0 0 .5px var(--vetro-bordo);border-radius:34px 34px 0 0;--segbg:var(--primario);--segink:var(--primario-ink)}
+html[data-stile=bolla] .prova .chiudi,html[data-stile=bolla] .giorno,html[data-stile=bolla] .mini,html[data-stile=bolla] .al-catalogo{background:var(--tasto);color:var(--ink);border-radius:999px}
+html[data-stile=bolla] .giorno button{background:var(--card);color:var(--ink);box-shadow:none}
+html[data-stile=bolla] .prova-testa b{font-family:var(--ft);font-weight:700;font-size:22px}
+html[data-stile=bolla] .prova-testa span,html[data-stile=bolla] .prova .lab,html[data-stile=bolla] .prova .nota{color:var(--muted)}
+html[data-stile=bolla] .prova .lab{font:600 10.5px var(--fb);letter-spacing:.16em;text-transform:uppercase}
+html[data-stile=bolla] .prova .seg button{font:600 14px var(--fb)}
+@media (min-width:980px){html[data-stile=bolla] .prova{border-radius:34px;top:16px;right:16px}}
+html[data-stile=bolla] .toast{background:var(--primario);color:var(--primario-ink);font:600 15px var(--fb)}
+
+/* ---------- i rompicapo di prima, resi piatti ---------- */
+html[data-stile=bolla] .acqua{--tile:var(--soft);--tile-e:transparent;--dry:color-mix(in oklab,var(--g) 18%,#C3CACD);--shine:transparent;--bud:var(--ok);--budc:color-mix(in oklab,var(--ok) 70%,#000)}
+html[data-stile=bolla][data-tema=dark] .acqua{--dry:color-mix(in oklab,var(--g) 16%,#41484B)}
+html[data-stile=bolla] .nodi{--filo:color-mix(in oklab,var(--g) 18%,#B5BCC0);--nde:transparent;--nds:transparent}
+html[data-stile=bolla][data-tema=dark] .nodi{--filo:color-mix(in oklab,var(--g) 18%,#4A5254)}
+html[data-stile=bolla] .disegno{--cella:var(--soft);--piena:var(--g);--croce:var(--muted);--sep:color-mix(in oklab,var(--g) 30%,var(--soft))}
+html[data-stile=bolla] .disegno .n{font-weight:600}
+html[data-stile=bolla] .toast{transform:translate(-50%,-220%)}
+html[data-stile=bolla] .toast.su{transform:translate(-50%,0)}
+html[data-stile=bolla] .prova-btn .suggerimento{background:var(--primario);color:var(--primario-ink);font:600 14px/1.35 var(--fb);border-radius:20px;box-shadow:var(--ombra)}
+
+/* ---------- i colori delle sfide (valgono in tutti gli stili) ---------- */
+html[data-gioco=raffica]{--g:#E39A1E;--gd:#C27E0B}
+html[data-gioco=ridisegna]{--g:#F7703A;--gd:#D9541F}
+html[data-gioco=ricalca]{--g:#8A5CF6;--gd:#6D3FE0}
+html[data-gioco=meta]{--g:#25A673;--gd:#1A8559}
+html[data-gioco=specchio]{--g:#E0609E;--gd:#C24482}
+html[data-gioco=stop]{--g:#3D7BFF;--gd:#245FE0}
+html[data-gioco=riflessi]{--g:#F45F36;--gd:#D6431B}
+html[data-gioco=ritmo]{--g:#A452F2;--gd:#8636D6}
+html[data-gioco=tinta]{--g:#E0458F;--gd:#C02A72}
+html[data-gioco=lampo]{--g:#0E9FBF;--gd:#0A809B}
+html[data-gioco=intruso]{--g:#4FA632;--gd:#3B8724}
+html[data-gioco=infila]{--g:#5B5FEF;--gd:#4044D6}
+html[data-gioco=calcolo]{--g:#2A92CF;--gd:#1B76AD}
+html[data-gioco=inganno]{--g:#4F5D75;--gd:#3A4659}
+html[data-tema=dark][data-gioco=inganno]{--g:#8C9BB8;--gd:#6F7E9C}
+html[data-stile=bolla] .prova-btn .suggerimento{right:0;bottom:calc(100% + 10px);max-width:min(260px,70vw)}

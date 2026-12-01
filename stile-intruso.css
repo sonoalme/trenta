@@ -1,0 +1,48 @@
+/* ---- Intruso ----
+   Un campo quadrato con la griglia di tessere piatte: tutte dello stesso colore (dalla famiglia del gioco)
+   tranne una. Ogni giro nuovo entra con una piccola molla; la tessera giusta fa un balzo, quella sbagliata trema
+   e compare «−3 s». Finale: le altre tessere si attenuano, l'intrusa prende un anello e il conto sale. */
+
+.intruso.gioco{position:relative;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.intruso button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
+
+.intruso .in-campo{position:relative;aspect-ratio:1}
+.intruso .in-griglia{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-auto-rows:1fr;gap:calc(30px / var(--n) - 1px)}
+.intruso .in-griglia.entra{animation:in-entra .34s cubic-bezier(.3,1.35,.45,1)}
+.intruso .in-t{display:block;min-width:0;border:0;padding:0;border-radius:calc(24px - 2px * var(--n));transition:opacity .4s ease,box-shadow .2s ease}
+.intruso .in-t.finto{background:var(--soft)}
+.intruso .in-t.preso{animation:in-balzo .3s cubic-bezier(.3,1.35,.45,1)}
+.intruso .in-t.no{animation:in-no .42s ease}
+.intruso .in-t.svela{box-shadow:inset 0 0 0 4px var(--ink);animation:in-balzo .55s cubic-bezier(.3,1.35,.45,1)}
+.intruso[data-fase=fine] .in-t:not(.svela){opacity:.3}
+
+@keyframes in-entra{0%{transform:scale(.96);opacity:.55}}
+@keyframes in-balzo{45%{transform:scale(1.1)}}
+@keyframes in-no{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+
+/* −3 s: sale e svanisce al centro del campo */
+.intruso .in-meno{position:absolute;left:0;right:0;top:42%;z-index:2;width:max-content;margin:0 auto;height:40px;padding:0 16px;border-radius:999px;display:flex;align-items:center;background:var(--card);color:var(--hot);font:700 22px/1 var(--ft,var(--fh));opacity:0;pointer-events:none}
+.intruso .in-meno.su{animation:in-meno .9s cubic-bezier(.3,1.35,.45,1)}
+@keyframes in-meno{0%{opacity:0;transform:translateY(10px) scale(.8)}25%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+
+/* il conto finale */
+.intruso .in-conta{position:absolute;left:0;right:0;top:0;bottom:0;z-index:2;width:46%;aspect-ratio:1;margin:auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--card);opacity:0;transform:scale(.7);pointer-events:none;transition:opacity .25s ease,transform .55s cubic-bezier(.3,1.35,.45,1)}
+.intruso .in-conta b{font:700 56px/1 var(--ft,var(--fh));color:var(--ink);font-variant-numeric:tabular-nums}
+.intruso .in-conta span{font:600 11px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.intruso.conta .in-conta{opacity:1;transform:none}
+.intruso.contato .in-conta b{animation:in-balzo .5s cubic-bezier(.3,1.35,.45,1)}
+
+/* il velo dell'inizio */
+.intruso .in-velo{position:absolute;inset:0;z-index:3;border-radius:20px;background:color-mix(in srgb,var(--card) 86%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:0 24px;text-align:center;transition:opacity .25s ease,transform .4s cubic-bezier(.3,1.35,.45,1)}
+.intruso .in-velo p{margin:0;max-width:250px;font:600 16px/1.4 var(--fb);color:var(--ink)}
+.intruso .in-velo p small{display:block;margin-top:6px;font:600 11px/1.2 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.intruso .in-inizia{height:46px;min-width:170px;padding:0 40px;border:0;border-radius:999px;background:var(--primario,var(--g));color:var(--primario-ink,#fff);font:700 18px/1 var(--ft,var(--fh));transition:transform .4s cubic-bezier(.3,1.35,.45,1)}
+.intruso .in-inizia:active{transform:scale(.95)}
+.intruso:not([data-fase=pronto]) .in-velo{opacity:0;transform:scale(.97);pointer-events:none}
+
+/* la tessera della schermata finale */
+.intruso.foto .in-f-anello{fill:none;stroke:var(--ink);stroke-width:4}
+
+@media (prefers-reduced-motion:reduce){
+  .intruso .in-griglia.entra,.intruso .in-t.preso,.intruso .in-t.no,.intruso .in-t.svela,.intruso.contato .in-conta b{animation:none}
+}

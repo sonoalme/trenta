@@ -14,7 +14,8 @@
   const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
   const GSET = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
   // Ordine del mese: il giorno d del mese gioca ORDINE[(d-1) % quanti]. Si usano solo i giochi caricati.
-  const ORDINE = ['acqua', 'nodi', 'disegno', 'fili', 'sfumatura', 'sagoma', 'ponti', 'bilancia'];
+  const ORDINE = ['acqua', 'nodi', 'disegno', 'fili', 'sfumatura', 'sagoma', 'ponti', 'bilancia',
+    'raffica', 'ridisegna', 'stop', 'tinta', 'meta', 'riflessi', 'lampo', 'calcolo', 'ricalca', 'intruso', 'ritmo', 'specchio', 'infila', 'inganno'];
   const INFO = {
     acqua: { nome: 'Acqua', regola: 'Ruota i tubi: l’acqua deve arrivare a ogni vaso.', emoji: '💧', quadro: '🟦' },
     nodi: { nome: 'Nodi', regola: 'Trascina i pallini finché nessun filo ne incrocia un altro.', emoji: '🧶', quadro: '🟪' },
@@ -25,6 +26,8 @@
     ponti: { nome: 'Ponti', regola: 'Collega le isole con ponti dritti: il numero dice quanti ne partono. Al massimo due tra due isole, niente incroci.', emoji: '🌉' },
     bilancia: { nome: 'Bilancia', regola: 'Appendi i pesi perché ogni asta stia dritta: peso per distanza, a sinistra come a destra.', emoji: '⚖️' },
   };
+  // Nomi, regole ed emoji dei giochi nuovi vengono dal catalogo (catalogo-dati.js)
+  (window.CATALOGO || []).forEach(c => { if (!INFO[c.id]) INFO[c.id] = { nome: c.nome, regola: c.regola, emoji: c.emoji, corto: c.corto }; });
   const MOTORI = {};
   ORDINE.forEach(g => { MOTORI[g] = window[g.charAt(0).toUpperCase() + g.slice(1)]; });
   const GIOCHI = ORDINE.filter(g => MOTORI[g] && window.Giochi && window.Giochi[g]);
@@ -53,12 +56,18 @@
   const lungo = s => GSET[parse(s).getDay()] + ' ' + giornoMese(s);
   const giocoDel = s => GIOCHI[(parse(s).getDate() - 1) % GIOCHI.length];
   const OGGI = iso(new Date());
+  // Nome provvisorio: si prova nel pannello (Tadaa, Brainbon, Trenta)
+  const NOMI = ['Brainbon', 'Tadaa', 'Trenta'];
+  const nome = () => (PROVE && NOMI.includes(S.nome)) ? S.nome : 'Trenta';
   // Il link da mandare agli amici. Con #prove in fondo si apre il pannello delle prove e il novembre finto.
   // Su un indirizzo nostro (es. GitHub Pages) la cartolina usa quello; dentro Claude o in locale, la pagina di Claude.
   const LINK = /claude|localhost|127\.0\.0\.1/.test(location.hostname) || location.protocol === 'file:'
     ? 'https://claude.ai/artifact/S6bitgjTGFoLnspsitirmr'
     : location.origin + location.pathname.replace(/index\.html$/, '');
-  let PROVE = location.hash === '#prove';
+  // Laboratorio: in locale e dentro Claude il pannello delle prove è sempre aperto (lì si provano stili e giochi nuovi).
+  const LAB = /claude|localhost|127\.0\.0\.1/.test(location.hostname) || location.protocol === 'file:';
+  const Q = new URLSearchParams(location.search);
+  let PROVE = LAB || location.hash === '#prove';
   const fmt = ms => { const t = Math.floor(ms / 1000); return Math.floor(t / 60) + ':' + pad(t % 60); };
 
   // ---------- risultati (veri e finti) ----------
@@ -81,7 +90,8 @@
 
   // ---------- stato ----------
   const S = {
-    stile: 'gommose',
+    stile: Q.get('stile') || mem.get('stile', 'bolla'),
+    nome: mem.get('nome', 'Brainbon'),
     tema: mem.get('tema', null), // null = segue il telefono
     data: OGGI,
     scelto: null,
@@ -147,10 +157,10 @@
     try { P = MOTORI[g].generate(S.data, S.livello); }
     catch (e) {
       partita = null; H.dataset.schermo = 'gioco'; applica(g);
-      $('#app').innerHTML = `<header class="top"><span class="marchio">${marchio}Trenta</span></header><p class="regola">Il puzzle di questo giorno non è venuto. Prova un altro giorno dal pannello.</p>`;
+      $('#app').innerHTML = `<header class="top"><span class="marchio">${marchio}${nome()}</span></header><p class="regola">Il puzzle di questo giorno non è venuto. Prova un altro giorno dal pannello.</p>`;
       return;
     }
-    partita = { g, P, data: S.data, livello: S.livello, mosse: 0, errori: 0, aiuti: 0, t0: 0, acc: 0, avviata: false, finita: false, combo: 0 };
+    partita = { g, P, data: S.data, livello: S.livello, mosse: 0, errori: 0, aiuti: 0, t0: 0, acc: 0, avviata: false, finita: false, combo: 0, sfida: window.Giochi[g].tipo === 'sfida' };
     H.dataset.schermo = 'gioco';
     applica();
     disegnaGioco();
@@ -159,19 +169,25 @@
 
   function disegnaGioco() {
     const p = partita, inf = INFO[p.g];
+    const pulsanti = p.sfida
+      ? (PROVE ? `<button type="button" class="btn secondario" id="b-ric">${ic(I.undo)}Riprova</button>` : '')
+      : `<button type="button" class="btn secondario" id="b-aiuto">${ic(I.bulb)}Aiuto</button>
+        <button type="button" class="btn secondario" id="b-ric">${ic(I.undo)}Ricomincia</button>`;
     $('#app').innerHTML = `
-      <header class="top"><span class="marchio">${marchio}Trenta</span><span class="pill" aria-label="Tempo">${ic(I.orologio, 2.4)}<span id="tempo-n">0:00</span></span></header>
+      <header class="top"><span class="marchio">${marchio}${nome()}</span><span class="pill${p.sfida ? ' sfida' : ''}" aria-label="${p.sfida ? 'Punteggio' : 'Tempo'}">${p.sfida ? '' : ic(I.orologio, 2.4)}<span id="tempo-n">${p.sfida ? '–' : '0:00'}</span></span></header>
       <section class="testa"><h1 class="titolo">${inf.nome}</h1><p class="sotto">${lungo(p.data)} · ${p.livello}</p></section>
       <p class="regola">${inf.regola}</p>
-      <div class="tavola-wrap"><div class="tavola" id="tavola"></div><div class="chip" id="chip">${esc(window.Giochi[p.g].chip)}</div></div>
+      <div class="tavola-wrap"><div class="tavola" id="tavola"></div>${p.sfida ? '' : `<div class="chip" id="chip">${esc(window.Giochi[p.g].chip)}</div>`}</div>
       <div class="extra" id="extra"></div>
-      <div class="avanz"><div class="avanz-t"><span id="av-l"></span><span id="av-n"></span></div><div class="barra" id="barra"></div></div>
-      <div class="azioni">
-        <button type="button" class="btn secondario" id="b-aiuto">${ic(I.bulb)}Aiuto</button>
-        <button type="button" class="btn secondario" id="b-ric">${ic(I.undo)}Ricomincia</button>
-      </div>`;
-    $('#b-aiuto').addEventListener('click', () => { if (ctrl && !p.finita) { ac(); ctrl.aiuto(); } });
-    $('#b-ric').addEventListener('click', () => { if (!p.finita) { monta(); suono.tap(); } });
+      <div class="avanz vuota" id="avanz"><div class="avanz-t"><span id="av-l"></span><span id="av-n"></span></div><div class="barra" id="barra"></div></div>
+      <div class="azioni">${pulsanti}</div>
+      ${PROVE ? '<a class="rigioca al-cat" href="catalogo.html">‹ Tutti i giochi</a>' : ''}`;
+    if ($('#b-aiuto')) $('#b-aiuto').addEventListener('click', () => { if (ctrl && !p.finita) { ac(); ctrl.aiuto(); } });
+    if ($('#b-ric')) $('#b-ric').addEventListener('click', () => {
+      if (p.finita) return;
+      if (p.sfida) { p.avviata = false; p.t0 = 0; p.acc = 0; p.errori = 0; p.mosse = 0; const c = $('#chip'); if (c) c.classList.remove('via'); }
+      monta(); suono.tap();
+    });
     monta();
     tick = setInterval(aggiornaTempo, 250);
   }
@@ -187,7 +203,7 @@
   }
   function aggiornaTempo() {
     const el = $('#tempo-n');
-    if (el && partita && !partita.finita) el.textContent = fmt(trascorso());
+    if (el && partita && !partita.finita && !partita.sfida) el.textContent = fmt(trascorso());
   }
   document.addEventListener('visibilitychange', () => {
     const p = partita;
@@ -198,6 +214,12 @@
 
   // Quello che ogni gioco può chiedere al guscio
   const ctx = {
+    // true nel laboratorio: i giochi possono mostrare scelte in più (per esempio la modalità)
+    get prove() { return PROVE; },
+    get data() { return partita ? partita.data : S.data; },
+    // Le sfide scrivono nella pillola in alto il conto alla rovescia o il punteggio dal vivo
+    pill(t) { const el = $('#tempo-n'); if (el && partita && (partita.sfida || !partita.finita)) el.textContent = t; },
+    get suono() { return S.suono; },
     inizia() {
       const p = partita; if (!p || p.avviata) return;
       p.avviata = true; p.t0 = performance.now();
@@ -217,6 +239,7 @@
     avanz(n, tot, label, destra) {
       const l = $('#av-l'), r = $('#av-n'), b = $('#barra');
       if (!l || !b) return;
+      const av = $('#avanz'); if (av) av.classList.remove('vuota');
       l.textContent = label; r.textContent = destra || (n + ' di ' + tot);
       if (tot <= 14) {
         if (b.classList.contains('cont') || b.children.length !== tot) { b.className = 'barra'; b.innerHTML = '<i></i>'.repeat(tot); }
@@ -234,12 +257,14 @@
     p.finita = true;
     const tempo = trascorso();
     clearInterval(tick);
-    const el = $('#tempo-n'); if (el) el.textContent = fmt(tempo);
-    const perfetto = p.aiuti === 0 && (info.oro === 'errori' ? p.errori === 0 : p.mosse <= info.par);
-    const metrica = info.oro === 'errori'
-      ? { v: p.errori, l: p.errori === 1 ? 'errore' : 'errori' }
-      : { v: p.mosse, l: p.mosse === 1 ? 'mossa' : 'mosse' };
-    const r = { data: p.data, gioco: p.g, livello: p.livello, tempo, mosse: p.mosse, errori: p.errori, aiuti: p.aiuti, perfetto, par: info.par, oro: info.oro, titolo: info.titolo, dettaglio: info.dettaglio, metrica, foto: '' };
+    const el = $('#tempo-n'); if (el && !p.sfida) el.textContent = fmt(tempo);
+    const pt = info.oro === 'punti' ? (info.punti || {}) : null;
+    const perfetto = p.aiuti === 0 && (pt ? !!pt.oro : info.oro === 'errori' ? p.errori === 0 : p.mosse <= info.par);
+    const metrica = pt ? { v: pt.v, l: pt.l }
+      : info.oro === 'errori'
+        ? { v: p.errori, l: p.errori === 1 ? 'errore' : 'errori' }
+        : { v: p.mosse, l: p.mosse === 1 ? 'mossa' : 'mosse' };
+    const r = { data: p.data, gioco: p.g, livello: p.livello, tempo, mosse: p.mosse, errori: p.errori, aiuti: p.aiuti, perfetto, par: info.par, oro: info.oro, punti: pt, titolo: info.titolo, dettaglio: info.dettaglio, metrica, foto: '' };
     risultati[p.data] = r; mem.set('risultati', risultati);
     setTimeout(() => suono.vittoria(), Math.max(0, durata - 450));
     setTimeout(() => { if (partita === p) mostraFine(r, true); }, durata);
@@ -259,14 +284,15 @@
     const inf = INFO[r.gioco];
     const stato = r.perfetto ? '⭐ Tessera d’oro' : (r.aiuti ? '💡 Con ' + r.aiuti + (r.aiuti === 1 ? ' aiuto' : ' aiuti') : '✅ Tessera presa');
     return [
-      'Trenta · ' + giornoMese(r.data),
-      inf.emoji + ' ' + inf.nome + ' in ' + fmt(r.tempo) + ' · ' + r.metrica.v + ' ' + r.metrica.l,
+      nome() + ' · ' + giornoMese(r.data),
+      r.punti ? inf.emoji + ' ' + inf.nome + ' · ' + r.punti.riga : inf.emoji + ' ' + inf.nome + ' in ' + fmt(r.tempo) + ' · ' + r.metrica.v + ' ' + r.metrica.l,
       stato,
       settimana(r.data) + ' 🔥' + ser,
       LINK,
     ].join('\n');
   }
   function notaOro(r) {
+    if (r.punti) return r.perfetto ? (r.punti.notaOro || 'Risultato da tessera d’oro.') : (r.punti.nota || 'Tessera presa.');
     if (r.perfetto) return r.oro === 'errori' ? 'Nessun errore e nessun aiuto: la tessera di oggi è d’oro.' : 'Il minimo delle mosse e nessun aiuto: la tessera di oggi è d’oro.';
     if (r.aiuti) return 'Con gli aiuti la tessera c’è, ma non è d’oro.';
     return r.oro === 'errori' ? 'Tessera presa. Senza errori sarebbe stata d’oro.' : 'Tessera presa. Con ' + r.par + ' mosse o meno sarebbe stata d’oro.';
@@ -318,7 +344,7 @@
     const testo = cartolina(r, ser);
     const domani = INFO[giocoDel(piu(r.data, 1))].nome;
     $('#app').innerHTML = `
-      <header class="top"><span class="marchio">${marchio}Trenta</span><span class="pill" aria-label="${ser} giorni di fila">${ic(I.fiamma, 2.4)}${ser}</span></header>
+      <header class="top"><span class="marchio">${marchio}${nome()}</span><span class="pill" aria-label="${ser} giorni di fila">${ic(I.fiamma, 2.4)}${ser}</span></header>
       <section class="fine-testa">
         <span class="eti">${inf.nome} · ${lungo(r.data)}${nuovo ? '' : ' · già giocato'}</span>
         <h1 class="titolo">${esc(r.titolo)}</h1>
@@ -327,15 +353,16 @@
       <div class="tessera-wrap${r.perfetto ? ' oro' : ''}"><div class="tessera">${r.foto || ''}</div><span class="bollino">${ic(I.stella, 2.4)}d’oro</span></div>
       <p class="sotto" style="text-align:center;margin-top:-4px">${notaOro(r)}</p>
       <div class="stat">
-        <div><b>${fmt(r.tempo)}</b><span>tempo</span></div>
-        <div><b>${r.metrica.v}</b><span>${r.metrica.l}</span></div>
+        ${r.punti
+          ? `<div><b>${esc(r.punti.v)}</b><span>${esc(r.punti.l)}</span></div><div><b>${esc(r.punti.v2 ? r.punti.v2.v : fmt(r.tempo))}</b><span>${esc(r.punti.v2 ? r.punti.v2.l : 'tempo')}</span></div>`
+          : `<div><b>${fmt(r.tempo)}</b><span>tempo</span></div><div><b>${r.metrica.v}</b><span>${r.metrica.l}</span></div>`}
         <div><b>${ser}</b><span>giorni di fila</span></div>
       </div>
       <section class="carta">
         <h2>La cartolina per il gruppo</h2>
         <div class="bolla">${esc(testo)}</div>
         <button type="button" class="btn primario" id="b-copia">${ic(I.copia)}Copia la cartolina</button>
-        <p class="piccola">Non svela la soluzione. Incollala nel gruppo WhatsApp: il puzzle di oggi è uguale per tutti, vince chi fa meno tempo.</p>
+        <p class="piccola">${r.punti ? 'Incollala nel gruppo WhatsApp: la sfida di oggi è uguale per tutti, vince il punteggio migliore.' : 'Non svela la soluzione. Incollala nel gruppo WhatsApp: il puzzle di oggi è uguale per tutti, vince chi fa meno tempo.'}</p>
       </section>
       <section class="carta poster-box">
         <div class="poster-t"><h2>Il poster di ${MESI[mi]}</h2><span>${fatte} di ${giorni}</span></div>
@@ -355,7 +382,7 @@
         <button type="button" class="btn primario" id="b-app">${ic(I.scarica)}Scarica l’app</button>
         <p class="piccola">L’app è in lavorazione: per ora si gioca da qui.</p>
       </section>
-      ${PROVE ? '<button type="button" class="rigioca" id="b-rigioca">Rigioca questo giorno (non conta)</button>' : ''}`;
+      ${PROVE ? '<button type="button" class="rigioca" id="b-rigioca">Rigioca questo giorno (non conta)</button><a class="rigioca al-cat" href="catalogo.html">‹ Tutti i giochi</a>' : ''}`;
     $('#b-copia').addEventListener('click', async () => {
       const ok = await copia(testo);
       toast(ok ? 'Copiata: incollala nel gruppo' : 'Non riesco a copiare: tieni premuto il testo');
@@ -399,7 +426,7 @@
   }
   window.TrentaKnob = knob;
   function sincronizza() {
-    const val = { tema: H.dataset.tema, gioco: S.scelto || 'auto', livello: S.livello, suono: S.suono ? '1' : '0' };
+    const val = { tema: H.dataset.tema, gioco: S.scelto || 'auto', livello: S.livello, suono: S.suono ? '1' : '0', stile: S.stile, nome: S.nome };
     $$('.prova .seg').forEach(seg => {
       $$('button', seg).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === val[seg.dataset.k])));
       knob(seg);
@@ -408,11 +435,13 @@
     const gt = $('#g-testo'); if (gt) gt.textContent = lungo(S.data) + (S.data === OGGI ? ' · oggi' : '');
   }
   const segGioco = $('.prova .seg[data-k=gioco]');
-  segGioco.innerHTML = '<button type="button" data-v="auto">Del giorno</button>' + GIOCHI.map(g => '<button type="button" data-v="' + g + '">' + INFO[g].nome.split(' ')[0] + '</button>').join('');
+  segGioco.innerHTML = '<button type="button" data-v="auto">Del giorno</button>' + GIOCHI.map(g => '<button type="button" data-v="' + g + '">' + (INFO[g].corto || (INFO[g].nome.length <= 9 ? INFO[g].nome : INFO[g].nome.split(' ')[0])) + '</button>').join('');
   $$('.prova .seg').forEach(seg => seg.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     const k = seg.dataset.k, v = b.dataset.v;
     if (k === 'tema') { S.tema = v; mem.set('tema', v); applica(); }
+    else if (k === 'stile') { S.stile = v; mem.set('stile', v); avvia(); }
+    else if (k === 'nome') { S.nome = v; mem.set('nome', v); avvia(); }
     else if (k === 'gioco') { S.scelto = v === 'auto' ? null : v; avvia(); }
     else if (k === 'livello') { S.livello = v; mem.set('livello', v); avvia(); }
     else if (k === 'suono') { S.suono = v === '1'; mem.set('suono', S.suono); applica(); if (S.suono) suono.nota(3); }
@@ -440,7 +469,12 @@
   addEventListener('resize', sincronizza);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(sincronizza);
 
-  addEventListener('hashchange', () => { PROVE = location.hash === '#prove'; avvia(); });
+  addEventListener('hashchange', () => { PROVE = LAB || location.hash === '#prove'; avvia(); });
+  // Dal catalogo: index.html?gioco=<id>
+  if (Q.get('gioco') && GIOCHI.includes(Q.get('gioco'))) S.scelto = Q.get('gioco');
+  // dal catalogo dentro Claude, dove l'indirizzo non porta parametri: il gioco da aprire passa dalla memoria
+  const daAprire = mem.get('apri', null);
+  if (daAprire) { mem.set('apri', null); if (GIOCHI.includes(daAprire)) S.scelto = daAprire; }
 
   applica();
   avvia();

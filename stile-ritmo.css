@@ -1,0 +1,53 @@
+/* ---- Ritmo ----
+   Un cerchio pieno del colore del gioco che pulsa sui battiti (il JavaScript gli dà la scala leggendo
+   l'orologio audio; qui ci sono solo i colori e le risposte ai tocchi). Durante l'attacco il cerchio è tenue
+   e conta 4, 3, 2, 1; nel silenzio torna tenue e fermo (nel facile continua a pulsare piano).
+   Sotto, 16 pallini che si accendono a ogni tocco. Finale: la percentuale conta salendo e i 16 tocchi
+   cadono sopra (prima) o sotto (dopo) la linea del tempo giusto. */
+
+.ritmo{display:flex;flex-direction:column;align-items:stretch;gap:12px;color:var(--ink);font-family:var(--fb);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ritmo .rt-testa{display:flex;justify-content:center;padding-top:4px}
+.ritmo .rt-eti{font:600 11px/1.2 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.ritmo .rt-palco{position:relative;height:216px;display:grid;place-items:center}
+.ritmo .rt-palco>*{grid-area:1/1}
+.ritmo .rt-colpo{width:150px;height:150px;transition:opacity .35s,transform .5s cubic-bezier(.3,1.35,.45,1)}
+.ritmo .rt-colpo.giu{animation:rt-giu .32s cubic-bezier(.3,1.35,.45,1)}
+.ritmo .rt-cerchio{width:100%;height:100%;border-radius:50%;background:var(--tinta);display:grid;place-items:center;transition:background-color .3s,opacity .3s}
+.ritmo .rt-n{font-family:var(--ft);font-weight:700;font-size:60px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.ritmo[data-fase=suono] .rt-cerchio{background:var(--g)}
+.ritmo.guida[data-fase=silenzio] .rt-cerchio{background:var(--g);opacity:.6}
+.ritmo .rt-onda{width:150px;height:150px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--g);opacity:0;pointer-events:none}
+.ritmo .rt-onda.va{animation:rt-onda .55s ease-out}
+
+/* il finale al posto del cerchio */
+.ritmo .rt-fine{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .35s .1s}
+.ritmo[data-fase=finale] .rt-fine{opacity:1}
+.ritmo[data-fase=finale] .rt-colpo{opacity:0;transform:scale(.6)}
+.ritmo .rt-perc{font-family:var(--ft);font-weight:700;font-size:54px;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ritmo .rt-riga{display:block;width:100%;height:auto;overflow:visible}
+.ritmo .rt-d{transform:translateY(var(--dy,0px));opacity:0;transition:transform .55s cubic-bezier(.3,1.35,.45,1),opacity .2s}
+.ritmo .rt-d.su{transform:none;opacity:1}
+.ritmo.oro .rt-perc{color:var(--ink)}
+
+/* i 16 pallini dei tocchi: due gruppi da 8 (col suono, da solo) */
+.ritmo .rt-punti{display:flex;justify-content:center;gap:5px}
+.ritmo .rt-p{width:12px;height:12px;border-radius:50%;background:var(--soft);transition:background-color .2s}
+.ritmo .rt-p:nth-child(9){margin-left:10px}
+.ritmo .rt-p.on{background:var(--g);animation:rt-pop .35s cubic-bezier(.3,1.35,.45,1)}
+
+/* la capsula e la nota: solo prima di cominciare */
+.ritmo .rt-cap{height:46px;border:0;border-radius:999px;background:var(--primario);color:var(--primario-ink);font:600 16px var(--fb);transition:transform .35s cubic-bezier(.3,1.35,.45,1),opacity .25s}
+.ritmo .rt-cap:active{transform:scale(.96)}
+.ritmo .rt-nota{margin:-4px 0 0;text-align:center;font-size:13px;font-weight:500;color:var(--muted);transition:opacity .25s}
+.ritmo:not([data-fase=pronto]) .rt-cap{background:var(--tasto);color:var(--muted);pointer-events:none}
+.ritmo:not([data-fase=pronto]) .rt-nota,.ritmo[data-fase=finale] .rt-cap{opacity:0;pointer-events:none}
+
+@keyframes rt-giu{30%{transform:scale(.93)}}
+@keyframes rt-onda{from{opacity:.6;transform:scale(1)}to{opacity:0;transform:scale(1.45)}}
+@keyframes rt-pop{40%{transform:scale(1.45)}}
+
+@media (prefers-reduced-motion:reduce){
+  .ritmo .rt-colpo.giu,.ritmo .rt-p.on{animation:none}
+  .ritmo .rt-d{transition-duration:.01s}
+}

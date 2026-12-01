@@ -1,0 +1,54 @@
+/* ---- Ricalca ---- */
+/* la tela: scheda piatta tenue (raggio 20, concentrico con la tavola); la pista larga e chiara con i puntini al centro */
+.ricalca{--rc-g:var(--g,#8A5CF6);display:grid;gap:12px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ricalca .rc-tela-box{position:relative;aspect-ratio:1/1;border-radius:20px;background:var(--soft);overflow:hidden}
+.ricalca .rc-tela{display:block;width:100%;height:100%;overflow:hidden;touch-action:none}
+
+.ricalca .rc-pista{fill:none;stroke:var(--card);stroke-linecap:round;stroke-linejoin:round}
+.ricalca .rc-fatta{fill:none;stroke:var(--tinta,color-mix(in srgb,var(--rc-g) 20%,transparent));stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset .12s linear}
+.ricalca .rc-linea{fill:none;stroke:var(--muted);stroke-width:.7;stroke-linecap:round;stroke-dasharray:.1 2.2;opacity:.55}
+
+/* partenza (pallino pieno, con un alone che chiama il dito) e arrivo (anello che si riempie) */
+.ricalca .rc-partenza{fill:var(--rc-g);transform-box:fill-box;transform-origin:50% 50%}
+.ricalca .rc-partenza.rc-chiama{animation:rc-chiama .5s cubic-bezier(.3,1.35,.45,1)}
+@keyframes rc-chiama{0%{transform:scale(1.45)}100%{transform:none}}
+.ricalca .rc-alone{fill:var(--rc-g);opacity:0;transform-box:fill-box;transform-origin:50% 50%;pointer-events:none}
+.ricalca[data-fase=attesa] .rc-alone{animation:rc-alone 1.3s ease-out infinite}
+@keyframes rc-alone{0%{opacity:.4;transform:scale(1)}100%{opacity:0;transform:scale(2.8)}}
+.ricalca .rc-arrivo{fill:var(--card);stroke:var(--rc-g);stroke-width:1.6;transform-box:fill-box;transform-origin:50% 50%;transition:fill .25s ease}
+.ricalca.rc-arrivato .rc-arrivo{fill:var(--rc-g);animation:rc-chiama .55s cubic-bezier(.3,1.35,.45,1)}
+
+/* la scia: piena dove sei preciso, più chiara dove sbagli; nel finale un'onda la percorre */
+.ricalca .rc-pz{fill:none;stroke:color-mix(in srgb,var(--rc-g) var(--p,100%),var(--card));stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ricalca .rc-pz.on{animation:rc-luce .5s cubic-bezier(.3,1.35,.45,1)}
+@keyframes rc-luce{40%{stroke-width:4.4}100%{stroke-width:2.6}}
+
+/* tasti a capsula */
+.ricalca .rc-btn{height:46px;padding:0 24px;border:0;border-radius:999px;font-family:var(--ft,var(--fh,system-ui));font-weight:700;font-size:17px;background:var(--primario,var(--rc-g));color:var(--primario-ink,#fff);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity .2s ease,transform .45s cubic-bezier(.3,1.35,.45,1),scale .3s cubic-bezier(.3,1.35,.45,1)}
+.ricalca .rc-btn:active{scale:.95}
+.ricalca .rc-inizia{position:absolute;left:50%;top:50%;min-width:156px;transform:translate(-50%,-50%)}
+.ricalca:not([data-fase=pronto]) .rc-inizia{opacity:0;transform:translate(-50%,-50%) scale(.85);pointer-events:none}
+
+/* sotto la tela: una riga alta come un tasto; ogni fase mostra la sua parte */
+.ricalca .rc-sotto{position:relative;height:46px}
+.ricalca .rc-sotto>*{transition:opacity .25s ease,transform .45s cubic-bezier(.3,1.35,.45,1)}
+.ricalca .rc-aiuto{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--fb,system-ui);font-weight:500;font-size:15px;line-height:1.25;color:var(--muted)}
+.ricalca .rc-eti{font-family:var(--fb,system-ui);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--etichetta,var(--muted))}
+.ricalca .rc-stato{position:absolute;left:4px;right:116px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px}
+.ricalca .rc-barra{display:block;height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.ricalca .rc-barra i{display:block;height:100%;border-radius:999px;background:var(--rc-g);transform-origin:0 50%}
+.ricalca.rc-poco .rc-barra i{animation:rc-pulsa .45s ease-in-out infinite alternate}
+@keyframes rc-pulsa{to{opacity:.45}}
+.ricalca .rc-live{position:absolute;right:4px;top:0;bottom:0;width:100px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px}
+.ricalca .rc-live b{font-family:var(--ft,var(--fh,system-ui));font-weight:700;font-size:24px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.ricalca .rc-esito{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px}
+.ricalca .rc-esito b{font-family:var(--ft,var(--fh,system-ui));font-weight:700;font-size:36px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;transition:color .3s ease}
+.ricalca.rc-fine .rc-esito b{animation:rc-pop .55s cubic-bezier(.3,1.35,.45,1)}
+.ricalca.rc-oro .rc-esito b{color:var(--rc-g)}
+@keyframes rc-pop{40%{transform:scale(1.16)}100%{transform:none}}
+
+.ricalca[data-fase=pronto] .rc-stato,.ricalca[data-fase=pronto] .rc-live,.ricalca[data-fase=pronto] .rc-esito,
+.ricalca[data-fase=attesa] .rc-stato,.ricalca[data-fase=attesa] .rc-live,.ricalca[data-fase=attesa] .rc-esito{opacity:0;pointer-events:none}
+.ricalca[data-fase=traccia] .rc-aiuto,.ricalca[data-fase=fine] .rc-aiuto{opacity:0;pointer-events:none}
+.ricalca[data-fase=traccia] .rc-esito{opacity:0;pointer-events:none}
+.ricalca[data-fase=fine] .rc-stato,.ricalca[data-fase=fine] .rc-live{opacity:0;pointer-events:none}

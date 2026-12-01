@@ -62,7 +62,7 @@
 @keyframes pt-pulsa{50%{transform:scale(1.25)}}
 
 /* colori Gommose, chiaro e scuro */
-html[data-stile=gommose] .ponti{--mare:#DDF1FC;--onda:#C3E4F6;--sabbia:#F6D98F;--sabbia-e:#DDB25A;--pn:#6A4710;
+html:is([data-stile=gommose],[data-stile=bolla]) .ponti{--mare:#DDF1FC;--onda:#C3E4F6;--sabbia:#F6D98F;--sabbia-e:#DDB25A;--pn:#6A4710;
   --prato:#4DCB84;--prato-e:#2BA564;--troppo:#FFB7C8;--troppo-e:#F07E9C;--pn-troppo:#A8123C;--barca-e:#DB4F82;--vela2:#FFFFFF}
-html[data-stile=gommose][data-tema=dark] .ponti{--mare:#15274A;--onda:#1F3A6B;--sabbia:#EBCB80;--sabbia-e:#B48D3E;--pn:#4A3108;
+html:is([data-stile=gommose],[data-stile=bolla])[data-tema=dark] .ponti{--mare:#15274A;--onda:#1F3A6B;--sabbia:#EBCB80;--sabbia-e:#B48D3E;--pn:#4A3108;
   --prato:#3DBF78;--prato-e:#1E8C50;--troppo:#FF91AD;--troppo-e:#C9587A;--pn-troppo:#5E0720;--barca-e:#B83E6A;--vela2:#F4F6FB}

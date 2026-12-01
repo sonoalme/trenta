@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="it" data-stile="bolla" data-tema="light" data-gioco="catalogo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#E9EEF8">
+<title>I giochi · catalogo da scegliere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stile.css">
+<link rel="stylesheet" href="stile-bolla.css">
+<style>
+  html[data-gioco=catalogo]{--g:#4F7CFF;--gd:#2F5BE0}
+  html[data-stile=bolla] .colonna.cat{width:min(calc(100% - 16px),1040px)}
+  .cat .riepilogo{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:34px;corner-shape:superellipse(1.35);padding:12px 12px 12px 22px}
+  .cat .riepilogo .n{font:700 34px/1 var(--ft);color:var(--ink);font-variant-numeric:tabular-nums}
+  .cat .riepilogo .t{flex:1;font-size:13px;font-weight:600;color:var(--muted);line-height:1.3;white-space:pre-line}
+  .cat .riepilogo .btn{width:auto;flex:none}
+  .cat .filtri{margin:0 0 2px}
+  .cat .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}
+  .cat .vuoto{grid-column:1/-1;text-align:center;color:var(--muted);font-size:14px;padding:30px 10px}
+  .gc{--c:var(--g);position:relative;display:flex;flex-direction:column;gap:6px;min-height:214px;padding:14px;border-radius:34px;corner-shape:superellipse(1.35);background:var(--card);transition:background-color .35s,transform .3s var(--molla)}
+  .gc.scelto{background:color-mix(in oklab,var(--c) 17%,var(--card))}
+  .gc .testa-c{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px}
+  .gc .em{width:48px;height:48px;border-radius:20px;display:grid;place-items:center;font-size:25px;background:color-mix(in oklab,var(--c) 22%,var(--card))}
+  .gc .cuore{width:44px;height:44px;margin:-2px -2px 0 0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--tasto);color:var(--muted);transition:transform .35s var(--molla),background-color .25s,color .25s}
+  .gc .cuore svg{width:21px;height:21px}
+  .gc .cuore:active{transform:scale(.88)}
+  .gc.scelto .cuore{background:var(--c);color:#fff}
+  .gc.scelto .cuore svg path{fill:currentColor}
+  .gc.batte .cuore{animation:batte .45s var(--molla)}
+  @keyframes batte{40%{transform:scale(1.22)}}
+  .gc h3{margin:0;font:700 18px/1.15 var(--ft);color:var(--ink);letter-spacing:-.005em}
+  .gc .tipo{font:600 10px/1.2 var(--fb);letter-spacing:.15em;text-transform:uppercase;color:var(--etichetta)}
+  .gc p{margin:0;font-size:12.5px;font-weight:500;line-height:1.38;color:var(--muted);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .gc .piede{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:6px}
+  .gc .prova-g{height:36px;padding:0 15px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;background:var(--primario);color:var(--primario-ink);font:600 13.5px var(--fb);text-decoration:none;transition:transform .25s var(--molla)}
+  .gc .prova-g:active{transform:scale(.95)}
+  .gc .prova-g svg{width:13px;height:13px}
+  .gc .idea{height:28px;padding:0 11px;border-radius:999px;display:inline-flex;align-items:center;background:var(--tasto);color:var(--muted);font:600 12px var(--fb)}
+  .gc .nuovo{position:absolute;top:16px;left:58px;height:20px;padding:0 8px;border-radius:999px;display:inline-flex;align-items:center;background:var(--c);color:#fff;font:700 10px var(--fb);letter-spacing:.08em;text-transform:uppercase}
+  .cat .top a.pill{text-decoration:none}
+  @media (min-width:700px){ .cat .lista{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))} }
+</style>
+</head>
+<body>
+<div class="sfondo" aria-hidden="true"></div>
+<main class="colonna cat" id="app">
+  <header class="top"><span class="marchio" id="marchio"></span><a class="pill" id="al-gioco" href="index.html">Gioco del giorno</a></header>
+  <section class="testa"><h1 class="titolo">I giochi</h1><p class="sotto" id="sotto"></p></section>
+  <p class="regola">Tocca il cuore sui giochi che ti piacciono: quelli con «Prova» si giocano già, gli altri sono idee. Poi tocca «Copia la scelta» e mandala.</p>
+  <div class="riepilogo"><span class="n" id="n-scelti">0</span><span class="t" id="t-scelti">scelti</span><button type="button" class="btn primario" id="b-copia">Copia la scelta</button></div>
+  <div class="seg filtri" id="filtri">
+    <button type="button" data-v="tutti" aria-pressed="true">Tutti</button>
+    <button type="button" data-v="gioca" aria-pressed="false">Da provare</button>
+    <button type="button" data-v="idea" aria-pressed="false">Idee</button>
+    <button type="button" data-v="scelti" aria-pressed="false">Scelti</button>
+  </div>
+  <section class="lista" id="lista"></section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="catalogo-dati.js"></script>
+<script>
+{
+  'use strict';
+  const H = document.documentElement, $ = s => document.querySelector(s);
+  const mem = {
+    get(k, d) { try { const v = localStorage.getItem('trenta:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('trenta:' + k, JSON.stringify(v)); } catch (e) { /* niente memoria */ } },
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const PALETTE = ['#1A8FE3', '#8F63F5', '#F27F35', '#EE4D84', '#14A898', '#33A853', '#BF7C3E', '#5468FF', '#E9A227', '#0EA5C6'];
+  const G = window.CATALOGO.map((g, i) => ({ ...g, colore: g.colore || PALETTE[i % PALETTE.length] }));
+  const NOMI = ['Brainbon', 'Tadaa', 'Trenta'];
+  // Dentro Claude l'indirizzo non porta parametri; altrove (GitHub) il gioco si apre con ?gioco= e in modalità prova
+  const CLAUDE = /claude/.test(location.hostname);
+  const vai = id => CLAUDE ? 'index.html' : 'index.html' + (id ? '?gioco=' + id : '') + '#prove';
+  const nome = NOMI.includes(mem.get('nome', 'Brainbon')) ? mem.get('nome', 'Brainbon') : 'Brainbon';
+  let scelti = new Set(mem.get('scelti', []));
+  let filtro = 'tutti';
+
+  // tema: come il gioco (salvato) oppure il telefono
+  const mq = matchMedia('(prefers-color-scheme: dark)');
+  const tema = () => { H.dataset.tema = mem.get('tema', null) || (mq.matches ? 'dark' : 'light'); };
+  tema(); if (mq.addEventListener) mq.addEventListener('change', tema);
+
+  $('#al-gioco').href = vai('');
+  $('#marchio').innerHTML = `<svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="8" fill="currentColor"/><rect x="7.5" y="7.5" width="11" height="11" rx="3.5" style="fill:var(--g)"/></svg>${nome}`;
+  const giocabili = G.filter(g => g.stato === 'gioca').length;
+  $('#sotto').textContent = G.length + ' giochi · ' + giocabili + ' da provare';
+
+  // suoni leggeri
+  let AC = null;
+  function tono(f, dur, vol) {
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+      o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + dur + 0.02);
+    } catch (e) { /* niente suono */ }
+  }
+  const vibra = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { /* no */ } };
+
+  const cuore = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>';
+  const play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>';
+
+  function disegna() {
+    const vis = G.filter(g => filtro === 'tutti' || (filtro === 'scelti' ? scelti.has(g.id) : g.stato === filtro));
+    $('#lista').innerHTML = vis.length ? vis.map(g => `
+      <article class="gc${scelti.has(g.id) ? ' scelto' : ''}" data-id="${g.id}" style="--c:${g.colore}">
+        <div class="testa-c"><span class="em" aria-hidden="true">${g.emoji}</span>
+          <button type="button" class="cuore" aria-pressed="${scelti.has(g.id)}" aria-label="Mi piace ${esc(g.nome)}">${cuore}</button></div>
+        <span class="tipo">${esc(g.tipo)}</span>
+        <h3>${esc(g.nome)}</h3>
+        <p>${esc(g.regola)}</p>
+        <div class="piede">${g.stato === 'gioca' ? `<a class="prova-g" href="${vai(g.id)}" data-gioco="${g.id}">${play}Prova</a>` : '<span class="idea">Idea</span>'}</div>
+      </article>`).join('') : '<p class="vuoto">Ancora nessun gioco scelto: tocca il cuore su quelli che ti piacciono.</p>';
+    conta();
+  }
+  function conta() {
+    $('#n-scelti').textContent = scelti.size;
+    $('#t-scelti').textContent = (scelti.size === 1 ? 'scelto' : 'scelti') + ' su ' + G.length + (scelti.size ? '' : '\nl’obiettivo: 30–40');
+  }
+  $('#lista').addEventListener('click', e => {
+    const pg = e.target.closest('.prova-g'); if (pg) { mem.set('apri', pg.dataset.gioco); return; }
+    const b = e.target.closest('.cuore'); if (!b) return;
+    const card = b.closest('.gc'), id = card.dataset.id;
+    if (scelti.has(id)) { scelti.delete(id); tono(330, 0.12, 0.05); }
+    else { scelti.add(id); tono(660, 0.18, 0.07); tono(990, 0.14, 0.03); vibra(8); }
+    mem.set('scelti', [...scelti]);
+    if (filtro === 'scelti') { disegna(); return; }
+    card.classList.toggle('scelto', scelti.has(id));
+    b.setAttribute('aria-pressed', String(scelti.has(id)));
+    card.classList.remove('batte'); void card.offsetWidth; card.classList.add('batte');
+    conta();
+  });
+
+  // filtri a capsula: l'accento scivola
+  const seg = $('#filtri');
+  function knob() {
+    let k = seg.querySelector('.knob');
+    if (!k) { k = document.createElement('i'); k.className = 'knob'; seg.prepend(k); }
+    const b = seg.querySelector('button[aria-pressed=true]');
+    k.style.width = b.offsetWidth + 'px'; k.style.height = b.offsetHeight + 'px';
+    k.style.transform = 'translate(' + b.offsetLeft + 'px,' + (b.offsetTop - 3) + 'px)';
+  }
+  seg.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    filtro = b.dataset.v;
+    seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    knob(); disegna(); tono(440, 0.07, 0.04);
+  });
+  addEventListener('resize', knob);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(knob);
+
+  // copia la scelta, da incollare in chat
+  let toastT = 0;
+  function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('su'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('su'), 2300); }
+  $('#b-copia').addEventListener('click', async () => {
+    const lista = G.filter(g => scelti.has(g.id));
+    if (!lista.length) { toast('Prima tocca il cuore su qualche gioco'); return; }
+    const testo = 'I giochi che mi piacciono (' + lista.length + '):\n' + lista.map(g => '• ' + g.nome + ' (' + g.tipo.toLowerCase() + (g.stato === 'idea' ? ', idea' : '') + ')').join('\n');
+    let ok = false;
+    try { await navigator.clipboard.writeText(testo); ok = true; } catch (e) {
+      try { const ta = document.createElement('textarea'); ta.value = testo; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e2) { ok = false; }
+    }
+    toast(ok ? 'Copiata: incollala in chat' : 'Non riesco a copiare');
+  });
+
+  disegna(); knob();
+}
+</script>
+</body>
+</html>

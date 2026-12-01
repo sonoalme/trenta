@@ -1,64 +1,64 @@
 /* ---- Fili ---- */
 /* Tutto sta sotto svg.fili: anche Nodi ha un <g class="fili"> e così le regole non si pestano i piedi.
    Variabili per colore, messe dal gioco su caselle, fili e pallini: --c pieno, --cd bordo scuro, --cl chiaro. */
-html[data-stile=gommose] svg.fili{--tile:#FFFFFF;--tile-e:#DCE2EC;cursor:pointer}
-html[data-stile=gommose][data-tema=dark] svg.fili{--tile:#262C3D;--tile-e:#151925}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili{--tile:#FFFFFF;--tile-e:#DCE2EC;cursor:pointer}
+html:is([data-stile=gommose],[data-stile=bolla])[data-tema=dark] svg.fili{--tile:#262C3D;--tile-e:#151925}
 
 /* caselle: piastrelle tonde con il rilievo sotto; occupate da un filo prendono una tinta leggera del suo colore,
    un po' più forte quando il filo è chiuso */
-html[data-stile=gommose] svg.fili .t{fill:var(--tile);transition:fill .2s ease}
-html[data-stile=gommose] svg.fili .te{fill:var(--tile-e);transition:fill .2s ease,opacity .3s ease}
-html[data-stile=gommose] svg.fili .cel.on .t{fill:color-mix(in srgb,var(--c) 15%,var(--tile))}
-html[data-stile=gommose] svg.fili .cel.on .te{fill:color-mix(in srgb,var(--c) 26%,var(--tile-e))}
-html[data-stile=gommose] svg.fili .cel.on.ok .t{fill:color-mix(in srgb,var(--c) 25%,var(--tile))}
-html[data-stile=gommose] svg.fili .cel.on.ok .te{fill:color-mix(in srgb,var(--c) 38%,var(--tile-e))}
-html[data-stile=gommose][data-tema=dark] svg.fili .cel.on .t{fill:color-mix(in srgb,var(--c) 21%,var(--tile))}
-html[data-stile=gommose][data-tema=dark] svg.fili .cel.on .te{fill:color-mix(in srgb,var(--c) 18%,var(--tile-e))}
-html[data-stile=gommose][data-tema=dark] svg.fili .cel.on.ok .t{fill:color-mix(in srgb,var(--c) 33%,var(--tile))}
-html[data-stile=gommose][data-tema=dark] svg.fili .cel.on.ok .te{fill:color-mix(in srgb,var(--c) 28%,var(--tile-e))}
-html[data-stile=gommose] svg.fili .cel .tg{transform-box:fill-box;transform-origin:center}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .t{fill:var(--tile);transition:fill .2s ease}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .te{fill:var(--tile-e);transition:fill .2s ease,opacity .3s ease}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .cel.on .t{fill:color-mix(in srgb,var(--c) 15%,var(--tile))}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .cel.on .te{fill:color-mix(in srgb,var(--c) 26%,var(--tile-e))}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .cel.on.ok .t{fill:color-mix(in srgb,var(--c) 25%,var(--tile))}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .cel.on.ok .te{fill:color-mix(in srgb,var(--c) 38%,var(--tile-e))}
+html:is([data-stile=gommose],[data-stile=bolla])[data-tema=dark] svg.fili .cel.on .t{fill:color-mix(in srgb,var(--c) 21%,var(--tile))}
+html:is([data-stile=gommose],[data-stile=bolla])[data-tema=dark] svg.fili .cel.on .te{fill:color-mix(in srgb,var(--c) 18%,var(--tile-e))}
+html:is([data-stile=gommose],[data-stile=bolla])[data-tema=dark] svg.fili .cel.on.ok .t{fill:color-mix(in srgb,var(--c) 33%,var(--tile))}
+html:is([data-stile=gommose],[data-stile=bolla])[data-tema=dark] svg.fili .cel.on.ok .te{fill:color-mix(in srgb,var(--c) 28%,var(--tile-e))}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .cel .tg{transform-box:fill-box;transform-origin:center}
 
 /* fili: larghi e tondi, il corpo del colore pieno sopra un rilievo più scuro; lucido quando il filo è chiuso */
-html[data-stile=gommose] svg.fili .fe,
-html[data-stile=gommose] svg.fili .fb,
-html[data-stile=gommose] svg.fili .fs{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-html[data-stile=gommose] svg.fili .fe{stroke:var(--cd);stroke-width:40;transition:stroke-width .45s cubic-bezier(.34,1.7,.5,1)}
-html[data-stile=gommose] svg.fili .fb{stroke:var(--c);stroke-width:40;transition:stroke .35s ease,stroke-width .45s cubic-bezier(.34,1.7,.5,1)}
-html[data-stile=gommose] svg.fili .fs{stroke:rgba(255,255,255,.45);stroke-width:8;opacity:0;transition:opacity .25s ease}
-html[data-stile=gommose] svg.fili .fs.ok{opacity:1}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .fe,
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .fb,
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .fs{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .fe{stroke:var(--cd);stroke-width:40;transition:stroke-width .45s cubic-bezier(.34,1.7,.5,1)}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .fb{stroke:var(--c);stroke-width:40;transition:stroke .35s ease,stroke-width .45s cubic-bezier(.34,1.7,.5,1)}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .fs{stroke:rgba(255,255,255,.45);stroke-width:8;opacity:0;transition:opacity .25s ease}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .fs.ok{opacity:1}
 
 /* pallini: tondi pieni con il rilievo e un punto di luce; si gonfiano mentre si traccia, saltano quando il filo si chiude */
-html[data-stile=gommose] svg.fili .pt{pointer-events:none}
-html[data-stile=gommose] svg.fili .pt .k{transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.34,1.7,.5,1)}
-html[data-stile=gommose] svg.fili .pe{fill:var(--cd)}
-html[data-stile=gommose] svg.fili .pb{fill:var(--c);transition:fill .35s ease}
-html[data-stile=gommose] svg.fili .ps{fill:rgba(255,255,255,.6);transition:opacity .25s ease}
-html[data-stile=gommose] svg.fili .pt.su .k{transform:scale(1.18)}
-html[data-stile=gommose] svg.fili .pt.pop .k{animation:fl-pop .5s cubic-bezier(.34,1.7,.5,1)}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .pt{pointer-events:none}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .pt .k{transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.34,1.7,.5,1)}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .pe{fill:var(--cd)}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .pb{fill:var(--c);transition:fill .35s ease}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .ps{fill:rgba(255,255,255,.6);transition:opacity .25s ease}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .pt.su .k{transform:scale(1.18)}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .pt.pop .k{animation:fl-pop .5s cubic-bezier(.34,1.7,.5,1)}
 
 /* tutte le coppie collegate ma restano caselle vuote: le vuote pulsano piano */
-html[data-stile=gommose] svg.fili.vuote .cel:not(.on) .t{animation:fl-vuota 1.2s ease-in-out infinite}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili.vuote .cel:not(.on) .t{animation:fl-vuota 1.2s ease-in-out infinite}
 
 /* aiuto: le caselle del filo regalato saltano e lampeggiano d'oro, una dopo l'altra */
-html[data-stile=gommose] svg.fili .cel.aiutata .tg{animation:fl-onda .5s cubic-bezier(.34,1.7,.5,1)}
-html[data-stile=gommose] svg.fili .cel.aiutata .t{animation:fl-lampo .9s ease}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .cel.aiutata .tg{animation:fl-onda .5s cubic-bezier(.34,1.7,.5,1)}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .cel.aiutata .t{animation:fl-lampo .9s ease}
 
 /* finale: le caselle prendono il colore pieno del loro filo con un'onda, i fili diventano cordoncini chiari,
    poi le fughe si chiudono (sotto c'è il tessuto a filo) e la tavola fa un piccolo rimbalzo */
-html[data-stile=gommose] svg.fili .tela{opacity:0;pointer-events:none;transition:opacity .4s ease}
-html[data-stile=gommose] svg.fili.fine .cel.on.ok.pieno .t{fill:var(--c)}
-html[data-stile=gommose] svg.fili.fine .cel.on.ok.pieno .te{fill:var(--cd)}
-html[data-stile=gommose] svg.fili.fine .cel.pieno .tg{animation:fl-onda .45s cubic-bezier(.34,1.7,.5,1)}
-html[data-stile=gommose] svg.fili.fine .fe.cuce,
-html[data-stile=gommose] svg.fili.fine .fb.cuce{stroke-width:26}
-html[data-stile=gommose] svg.fili.fine .fb.cuce{stroke:var(--cl)}
-html[data-stile=gommose] svg.fili.fine .fs.cuce{opacity:0}
-html[data-stile=gommose] svg.fili.fine .pt.cuce .k{transform:scale(.72)}
-html[data-stile=gommose] svg.fili.fine .pt.cuce .pb{fill:var(--cl)}
-html[data-stile=gommose] svg.fili.fine .pt.cuce .ps{opacity:0}
-html[data-stile=gommose] svg.fili.cucito .tela{opacity:1}
-html[data-stile=gommose] svg.fili.cucito .te{opacity:0}
-html[data-stile=gommose] svg.fili.cucito{animation:fl-tela .55s cubic-bezier(.34,1.7,.5,1)}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili .tela{opacity:0;pointer-events:none;transition:opacity .4s ease}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili.fine .cel.on.ok.pieno .t{fill:var(--c)}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili.fine .cel.on.ok.pieno .te{fill:var(--cd)}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili.fine .cel.pieno .tg{animation:fl-onda .45s cubic-bezier(.34,1.7,.5,1)}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili.fine .fe.cuce,
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili.fine .fb.cuce{stroke-width:26}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili.fine .fb.cuce{stroke:var(--cl)}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili.fine .fs.cuce{opacity:0}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili.fine .pt.cuce .k{transform:scale(.72)}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili.fine .pt.cuce .pb{fill:var(--cl)}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili.fine .pt.cuce .ps{opacity:0}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili.cucito .tela{opacity:1}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili.cucito .te{opacity:0}
+html:is([data-stile=gommose],[data-stile=bolla]) svg.fili.cucito{animation:fl-tela .55s cubic-bezier(.34,1.7,.5,1)}
 
 @keyframes fl-onda{40%{transform:scale(1.12)}}
 @keyframes fl-pop{40%{transform:scale(1.4)}}

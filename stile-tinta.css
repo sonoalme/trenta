@@ -1,0 +1,72 @@
+/* ---- Tinta ----
+   Un campione in alto (il tuo colore), tre cursori a capsula con la pista che mostra dove porta ogni cursore,
+   il tasto «Fatto». Il colore del giorno copre tutta la tavola per qualche secondo, con una barra che si svuota.
+   Finale: il colore giusto scivola sulla metà destra del campione e la percentuale sale contando. */
+
+.tinta.gioco{position:relative;display:flex;flex-direction:column;gap:12px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tinta button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
+
+/* campione */
+.tinta .tn-campione{position:relative;height:110px;border-radius:20px;overflow:hidden;background:var(--soft)}
+.tinta .tn-tuo{position:absolute;inset:0}
+.tinta .tn-giusto{position:absolute;top:0;right:0;bottom:0;width:50%;border-left:4px solid var(--card);transform:translateX(104%);transition:transform .75s cubic-bezier(.3,1.35,.45,1)}
+.tinta.svela .tn-giusto{transform:none}
+.tinta .tn-et{position:absolute;bottom:10px;height:22px;padding:0 9px;border-radius:999px;display:flex;align-items:center;background:var(--card);color:var(--ink);font:600 10px/1 var(--fb);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .3s ease .4s,transform .5s cubic-bezier(.3,1.35,.45,1) .4s}
+.tinta .tn-et-tuo{left:10px}
+.tinta .tn-et-giusto{left:calc(50% + 12px)}
+.tinta.svela .tn-et{opacity:1;transform:none}
+.tinta .tn-pct{position:absolute;left:0;right:0;top:15px;width:max-content;height:46px;min-width:60px;padding:0 18px;margin:0 auto;border-radius:999px;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--ink);font:700 28px/1 var(--ft,var(--fh));font-variant-numeric:tabular-nums;opacity:0;transform:scale(.7);transition:opacity .25s ease .35s,transform .55s cubic-bezier(.3,1.35,.45,1) .35s}
+.tinta.svela .tn-pct{opacity:1;transform:none}
+.tinta.contato .tn-pct{animation:tn-batti .5s cubic-bezier(.3,1.35,.45,1)}
+@keyframes tn-batti{40%{transform:scale(1.1)}}
+
+/* cursori */
+.tinta .tn-cursori{display:flex;flex-direction:column;gap:8px;transition:opacity .35s ease}
+.tinta .tn-cur{display:flex;flex-direction:column;gap:5px}
+.tinta .tn-lab{padding-left:4px;font:600 11px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tinta .tn-pista{position:relative;height:44px;border-radius:999px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);touch-action:none;cursor:pointer;outline:none}
+.tinta .tn-pista:focus-visible{box-shadow:inset 0 0 0 1px var(--line),0 0 0 3px var(--g)}
+.tinta .tn-pomo{position:absolute;top:50%;left:22px;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;box-shadow:inset 0 0 0 4px var(--card),0 0 0 1px var(--line);pointer-events:none;transition:transform .4s cubic-bezier(.3,1.35,.45,1)}
+.tinta .tn-pista.presa .tn-pomo{transform:scale(1.2)}
+html[data-tema=dark] .tinta .tn-pomo{box-shadow:inset 0 0 0 4px var(--ink),0 0 0 1px var(--line)}
+
+/* piede: il tasto «Fatto», che nel finale lascia il posto al consiglio */
+.tinta .tn-piede{position:relative;height:46px}
+.tinta .tn-fatto{width:100%}
+.tinta .tn-esito{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font:600 15px/1.3 var(--fb);color:var(--ink);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .3s ease 1.5s,transform .55s cubic-bezier(.3,1.35,.45,1) 1.5s}
+.tinta[data-fase=fine] .tn-esito{opacity:1;transform:none}
+
+/* tasti a capsula */
+.tinta .tn-fatto,.tinta .tn-inizia{height:46px;border:0;border-radius:999px;background:var(--primario,var(--g));color:var(--primario-ink,#fff);font:700 18px/1 var(--ft,var(--fh));transition:transform .4s cubic-bezier(.3,1.35,.45,1),opacity .3s ease}
+.tinta .tn-fatto:active,.tinta .tn-inizia:active{transform:scale(.95)}
+.tinta .tn-inizia{padding:0 40px;min-width:170px}
+
+/* fasi */
+.tinta[data-fase=fine] .tn-cursori{opacity:.35;pointer-events:none}
+.tinta[data-fase=fine] .tn-fatto{opacity:0;transform:scale(.9);pointer-events:none}
+
+/* il colore del giorno, a tutta tavola */
+.tinta .tn-mostra{position:absolute;inset:0;z-index:2;border-radius:20px;opacity:0;transform:scale(.96);pointer-events:none;transition:opacity .22s ease,transform .5s cubic-bezier(.3,1.35,.45,1)}
+.tinta .tn-mostra.su{opacity:1;transform:none;pointer-events:auto}
+.tinta .tn-mostra.su-chiaro{color:rgba(0,0,0,.55)}
+.tinta .tn-mostra.su-scuro{color:rgba(255,255,255,.85)}
+.tinta .tn-mostra-et{position:absolute;left:20px;top:20px;font:600 11px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase}
+.tinta .tn-tempo{position:absolute;left:20px;right:20px;bottom:20px;height:6px;border-radius:999px;background:currentColor;transform-origin:left center;transition-property:transform;transition-timing-function:linear}
+.tinta .tn-tempo.va{transform:scaleX(0)}
+
+/* il velo dell'inizio */
+.tinta .tn-velo{position:absolute;inset:0;z-index:3;border-radius:20px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:0 24px;text-align:center;transition:opacity .25s ease,transform .4s cubic-bezier(.3,1.35,.45,1)}
+.tinta .tn-velo p{margin:0;max-width:250px;font:600 16px/1.4 var(--fb);color:var(--ink)}
+.tinta:not([data-fase=pronto]) .tn-velo{opacity:0;transform:scale(.97);pointer-events:none}
+.tinta[data-fase=pronto] > :not(.tn-velo),.tinta[data-fase=guarda] > :not(.tn-velo):not(.tn-mostra){visibility:hidden}
+
+/* la tessera della schermata finale */
+.tinta.foto .tn-f-et{font:600 12px var(--fb);letter-spacing:.14em}
+.tinta.foto .tn-f-hex{font:600 13px var(--fb);letter-spacing:.04em}
+.tinta.foto .tn-f-pill{fill:var(--card)}
+.tinta.foto .tn-f-pct{font:700 30px var(--ft,var(--fh));fill:var(--ink);text-anchor:middle}
+
+@media (prefers-reduced-motion:reduce){
+  .tinta .tn-giusto,.tinta .tn-et,.tinta .tn-pct,.tinta .tn-mostra,.tinta .tn-pomo{transition-duration:.01s}
+  .tinta.contato .tn-pct{animation:none}
+}

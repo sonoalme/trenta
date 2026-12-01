@@ -1,0 +1,47 @@
+/* ---- Lampo ----
+   Una riga in alto dice cosa fare (guarda, tocca) e mostra gli errori come tre pallini.
+   Sotto, la griglia: caselle piatte che si accendono col colore del gioco con una piccola molla.
+   Errore: la casella toccata trema in rosso e le caselle dimenticate compaiono con un anello.
+   Finale: le caselle del giro più lungo si riaccendono una alla volta e il numero in alto conta. */
+
+.lampo.gioco{position:relative;display:flex;flex-direction:column;gap:12px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.lampo button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
+
+.lampo .lp-testa{height:26px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px}
+.lampo .lp-fase{font:600 11px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s ease}
+.lampo[data-fase=tocca] .lp-fase,.lampo[data-fase=bene] .lp-fase,.lampo[data-fase=fine] .lp-fase{color:var(--ink)}
+.lampo[data-fase=errore] .lp-fase{color:var(--hot)}
+.lampo .lp-err{display:flex;gap:7px;flex:none}
+.lampo .lp-err i{width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);transition:background-color .2s ease,box-shadow .2s ease}
+.lampo .lp-err i.on{background:var(--hot);box-shadow:none;animation:lp-punto .5s cubic-bezier(.3,1.35,.45,1)}
+.lampo .lp-conta{display:none;font:700 24px/1 var(--ft,var(--fh));color:var(--ink);font-variant-numeric:tabular-nums}
+.lampo[data-fase=fine] .lp-err{display:none}
+.lampo[data-fase=fine] .lp-conta{display:block}
+.lampo.contato .lp-conta{animation:lp-pop .5s cubic-bezier(.3,1.35,.45,1)}
+
+.lampo .lp-griglia{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:calc(36px / var(--n))}
+.lampo .lp-c{aspect-ratio:1;min-width:44px;border:0;padding:0;border-radius:calc(72px / var(--n));background:var(--soft);transition:background-color .16s ease,box-shadow .2s ease,transform .4s cubic-bezier(.3,1.35,.45,1)}
+.lampo[data-fase=tocca] .lp-c:active{transform:scale(.94)}
+.lampo .lp-c.acc{background:var(--g);animation:lp-pop .45s cubic-bezier(.3,1.35,.45,1)}
+.lampo .lp-c.ok,.lampo .lp-c.fin{background:var(--g)}
+.lampo .lp-c.pop{animation:lp-pop .42s cubic-bezier(.3,1.35,.45,1)}
+.lampo .lp-c.onda{animation:lp-onda .5s cubic-bezier(.3,1.35,.45,1)}
+.lampo .lp-c.no{background:var(--hot);animation:lp-no .42s ease}
+.lampo .lp-c.manca{background:var(--tinta,color-mix(in srgb,var(--g) 22%,var(--card)));box-shadow:inset 0 0 0 3px var(--g)}
+
+@keyframes lp-pop{40%{transform:scale(1.08)}}
+@keyframes lp-onda{40%{transform:scale(.9)}}
+@keyframes lp-punto{0%{transform:scale(.3)}60%{transform:scale(1.25)}}
+@keyframes lp-no{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+
+/* il velo dell'inizio: la griglia si vede appena, dietro */
+.lampo .lp-velo{position:absolute;inset:0;z-index:3;border-radius:20px;background:color-mix(in srgb,var(--card) 86%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:0 24px;text-align:center;transition:opacity .25s ease,transform .4s cubic-bezier(.3,1.35,.45,1)}
+.lampo .lp-velo p{margin:0;max-width:250px;font:600 16px/1.4 var(--fb);color:var(--ink)}
+.lampo .lp-velo p small{display:block;margin-top:6px;font:600 11px/1.2 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lampo .lp-inizia{height:46px;min-width:170px;padding:0 40px;border:0;border-radius:999px;background:var(--primario,var(--g));color:var(--primario-ink,#fff);font:700 18px/1 var(--ft,var(--fh));transition:transform .4s cubic-bezier(.3,1.35,.45,1)}
+.lampo .lp-inizia:active{transform:scale(.95)}
+.lampo.via .lp-velo{opacity:0;transform:scale(.97);pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .lampo .lp-c,.lampo .lp-c.acc,.lampo .lp-c.pop,.lampo .lp-c.onda,.lampo .lp-c.no,.lampo .lp-err i.on,.lampo.contato .lp-conta{animation:none}
+}

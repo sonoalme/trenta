@@ -1,0 +1,63 @@
+/* ---- A metà ---- */
+/* due toni della stessa famiglia: la metà dal lato del taglio piena, l'altra più tenue */
+.meta{--me-a:var(--g);--me-b:color-mix(in srgb,var(--g) 42%,var(--card));--me-ft:var(--ft,var(--fh,system-ui));--me-molla:cubic-bezier(.3,1.35,.45,1);display:block;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.meta text{font-family:var(--me-ft);font-weight:700;text-anchor:middle;font-variant-numeric:tabular-nums}
+
+/* attesa: una forma tenue con il taglio tratteggiato, dietro al tasto Inizia */
+.meta .me-attesa{transition:opacity .3s ease}
+.meta .me-attesa.via{opacity:0}
+.meta .me-ombra{fill:var(--soft)}
+.meta .me-tratteggio{fill:none;stroke:var(--muted);stroke-width:3;stroke-linecap:round;stroke-dasharray:1 10;opacity:.6}
+
+/* la forma del momento */
+.meta .me-forma{transform-box:fill-box;transform-origin:50% 50%;animation:me-entra .55s var(--me-molla) both}
+.meta .me-pieno,.meta .me-a{fill:var(--me-a)}
+.meta .me-b{fill:var(--me-b)}
+@keyframes me-entra{from{opacity:0;transform:scale(.6)}}
+
+/* il taglio mentre trascini: puntini finché non attraversa tutta la forma, poi pieno */
+.meta .me-linea{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-dasharray:1 9;opacity:0}
+.meta .me-linea.su{opacity:1}
+.meta .me-linea.ok{stroke-dasharray:none}
+.meta .me-linea.via{opacity:0;transition:opacity .2s ease}
+.meta .me-linea.no{opacity:1;stroke:var(--hot);stroke-dasharray:none;animation:me-scuoti .42s ease,me-sparisci .45s ease forwards}
+.meta .me-punta{fill:var(--ink);opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.meta .me-punta.su{opacity:1;animation:me-punto .35s var(--me-molla)}
+@keyframes me-punto{from{transform:scale(.2)}}
+@keyframes me-scuoti{20%{transform:translateX(-5px)}45%{transform:translateX(4px)}70%{transform:translateX(-2px)}}
+@keyframes me-sparisci{60%{opacity:1}to{opacity:0}}
+
+/* le due metà si separano con una molla, il lampo del taglio, il taglio giusto tratteggiato, le percentuali */
+.meta .me-pz,.meta .me-et{transition:transform .6s var(--me-molla)}
+.meta .me-lampo{fill:none;stroke:var(--card);stroke-width:4;stroke-linecap:round;animation:me-sparisci .5s ease forwards}
+.meta .me-ideale{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-dasharray:5 6;opacity:0;transition:opacity .3s ease .25s}
+.meta .numeri .me-ideale{opacity:.5}
+.meta .me-et-in{opacity:0;transform:scale(.5);transform-box:fill-box;transform-origin:50% 50%;transition:opacity .2s ease,transform .45s var(--me-molla)}
+.meta .numeri .me-et-in{opacity:1;transform:none}
+.meta .me-et rect{fill:var(--card)}
+.meta .me-et text{fill:var(--ink);font-size:15px}
+.meta .me-pezzi{transform-origin:150px 150px;transition:opacity .25s ease,transform .3s ease}
+.meta .me-pezzi.via{opacity:0;transform:scale(.88)}
+
+/* il riassunto: tre forme tagliate e la media che sale */
+.meta .me-mini{transform-box:fill-box;transform-origin:50% 50%;animation:me-entra .5s var(--me-molla) both}
+.meta.foto .me-mini{animation:none}
+.meta .me-mini-q{fill:var(--ink);font-size:14px}
+.meta .me-eti{fill:var(--muted);font-family:var(--fb,system-ui);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.meta .me-media{fill:var(--g);font-size:56px}
+
+/* Inizia: il grande tasto a capsula dentro la tavola */
+.me-pronto{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity .3s ease,transform .45s cubic-bezier(.3,1.35,.45,1)}
+.me-pronto.via{opacity:0;transform:scale(.92);pointer-events:none}
+.me-inizia{height:56px;min-width:160px;padding:0 36px;border:0;border-radius:999px;background:var(--primario,var(--g));color:var(--primario-ink,#fff);font-family:var(--ft,var(--fh,system-ui));font-weight:700;font-size:20px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .2s cubic-bezier(.3,1.35,.45,1)}
+.me-inizia:active{transform:scale(.95)}
+.me-sotto{position:absolute;top:18px;left:0;right:0;text-align:center;font-family:var(--fb,system-ui);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* avviso quando il taglio non vale */
+.me-avviso{position:absolute;left:50%;bottom:20px;z-index:3;height:36px;padding:0 16px;border-radius:999px;display:flex;align-items:center;white-space:nowrap;background:var(--ink);color:var(--card);font-family:var(--fb,system-ui);font-size:14px;font-weight:600;pointer-events:none;opacity:0;transform:translate(-50%,8px);transition:opacity .2s ease,transform .35s cubic-bezier(.3,1.35,.45,1)}
+.me-avviso.su{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  .meta .me-forma,.meta .me-mini,.meta .me-punta.su{animation:none}
+  .meta .me-pz,.meta .me-et{transition:none}
+}
